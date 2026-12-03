@@ -11,6 +11,7 @@ description: オリジナルキャラクターのデザイン（設定づくり�
 - omer-metin/skills-for-antigravity `character-design`（Apache-2.0）：3段階の見え方、形の言語、色の階層、目印、縮小テスト、動かしやすさ
 - fal-ai-community/skills `character-design` / `character-sheet`（MIT, Copyright (c) 2026 fal.ai）：固定アンカーと可変ブロック、表記の固定、1枚生成の原則、一貫性の段階
 - OSideMedia/higgsfield-ai-prompt-skill `higgsfield-character-design`（MIT, Copyright (c) 2026 O-Side Media）：9つの質問、禁止リスト、灰色背景、口の開閉の寄り、声と動きの固定文
+- Prompt Shelf「キャラクターイラスト」（https://character.prompt.enadorry.dev/ 、ライセンス記載なし）：AI感を抜く指定（7-3）
 
 ## 0. 使う道具（ユーザー環境に合わせた割り当て）
 - 生成：Canva `generate-image`（標準）。承認済みの画像は `imageReferences` に MEDIA として渡す（承認画像の media_id を必ず記録する）。Canva の上限時は Hugging Face（カスタムコネクタ）→ Moda の順（詳しくは hkila1023/trendnote20261016 の `image-prompts/SKILL.md`）
@@ -72,7 +73,7 @@ SHOT VARIABLE:
 
 - 表記の固定：「golden amber eyes」を次回「yellow eyes」と言い換えない
 - 見た目がぶれたら、形容詞を足すのではなく、アンカーを具体化するか、承認画像を参照する方式に上げる
-- 禁止リスト（FORBIDDEN）は色指定と同じくらい効く。世界観・画風に「ないもの」を書く
+- 禁止リスト（FORBIDDEN）は色指定と同じくらい効く。世界観・画風に「ないもの」を書く。AI感を抜く項目は 7-3 から足す
 - 声と動きも固定文を1行ずつ決める（例：声＝AivisSpeech・VOICEVOX の話者名と話速、動き＝首をかしげてから話す）
 
 ## 5. 制作の流れ
@@ -93,6 +94,7 @@ SHOT VARIABLE:
 - 手や指の破綻、余計な人物・文字・透かし
 - 縮小テスト（32 [px]）で影が読めない
 - 既存の有名キャラ・実在人物・ブランドに似ている
+- 7-3 の「AIっぽさの典型」が目立つ
 - 修正は「ぶれた1か所だけ」直さず、設定画が崩れた場合は設定画ごと作り直す。部分修正で済む傷（色かぶり、小物の形）は Adobe で該当箇所だけ直す
 
 ## 7. 保存（キャラ台帳）
@@ -103,13 +105,24 @@ SHOT VARIABLE:
 
 ## 7-2. 実況・解説動画の立ち絵（口パク・まばたきの差分）の作り方（2026-12-03 に動作確認）
 実況・解説動画の立ち絵は、目パチ（まばたき）・口パク・表情の差分を持つのが定番。差分は「目を閉じた絵」と「目を開いた絵」のように最低2枚ずつ要る。
-1. 元の立ち絵：Hugging Face（カスタムコネクタ）`mcp__huggingface__gr1_z_image_turbo_generate` で、正面・胸から上・白い無地の背景・目を開けて口を閉じた絵を作る（無料）
-2. 差分：`mcp__huggingface__dynamic_space` の `mcp-tools/FLUX.1-Kontext-Dev` に元の絵の URL を渡し、「口だけ開ける」「目だけ閉じる」をそれぞれ指示する（seed を固定。「他はすべて同じ」と明記）
+1. 元の立ち絵：Hugging Face（カスタムコネクタ）`mcp__huggingface__gr1_z_image_turbo_generate` で、正面・胸から上・白い無地の背景・目を開けて口を閉じた絵を作る（無料。ただし ZeroGPU の無料枠に1日の上限あり。2026-12-03 は生成・編集あわせて約 6 回で上限）
+2. 差分：`mcp__huggingface__dynamic_space` の `mcp-tools/FLUX.1-Kontext-Dev` に元の絵の URL を渡し、「口だけ開ける」「目だけ閉じる」をそれぞれ指示する（seed を固定。「他はすべて同じ」と明記）。Canva の画像編集は絵全体を描き直し、200 [px] の縮小版しか返らないため差分には使えない
 3. 合成：AI の編集は絵全体の位置や大きさが少しずれるため、`scripts/make_parts.py` で差分の絵を元の絵に合わせ、口・目の周りだけを元の絵に重ねる（体や髪は1ピクセルも動かない）。背景は透明にし、600×600 [px] の PNG 4枚（normal・normal_talk・blink・blink_talk）を出す
    - 口・目の探す範囲は環境変数 MOUTH_WIN・EYES_WIN（x0,y0,x1,y1。1024 [px] 四方の座標）で変えられる
 4. 表情の差分（笑顔・驚きなど）も、同じく Kontext で作り、同じ方法で顔の範囲だけ重ねる
 - 動画の道具への入れ方：YMM4 の「動く立ち絵」は、目のパーツを「名前.0.png（閉じ）」「名前.png（開き）」で置く決まり。バズのワケの kit は「<役>_<表情>.png」と口を閉じた「_c」の 600×600・背景透過
 - 参考（未使用）：See-through（アニメ絵1枚をパーツごとの PSD に分ける。Apache-2.0。GitHub shitagaki-lab/see-through）、PachiPakuGen（See-through の PSD から口パク・まばたきの素材を自動生成。MIT。GitHub kazuya-bros/PachiPakuGen）。どちらも GPU のある PC で動かす。Hugging Face のカスタムコネクタからは呼び出せなかった（2026-12-03）
+
+## 7-3. AI感を抜く指定（2026-12-03 ユーザー提供の資料から）
+出典：Prompt Shelf「キャラクターイラスト」 https://character.prompt.enadorry.dev/ （character-prompt.md。2000年代の日本の同人・インディーゲームの立ち絵に着想を得た、キャラ非依存の指示書。ライセンスの記載なし → 全文は写さず、考え方だけを日本語でまとめる。全文は上の URL を参照）
+- 考え方：わざと間違いを入れて手描きに見せるのではなく、「意図して描いた」痕跡（形の選び方・線の強弱・細部の取捨）で本物らしさを出す
+- 避ける（AIっぽさの典型）：完全な左右対称の顔、どのキャラも同じ顔の型、つやを出しすぎた目、髪の毛の1本ずつの描き込み・金属のような髪の光沢、プラスチックのような肌、不要な服の装飾、頼まれていない小物、機械的な繰り返し模様、魔法の光・浮遊する粒子、強い輪郭光（リムライト）・ブルーム、不要なグラデーション、影と光の描き込みすぎ、複雑すぎる構図、写真・3DCG 調
+- 取り入れる：線の太さ・筆圧の自然な強弱（均一な線にしない）、主線の色は真っ黒でなくこげ茶・暖かい灰色・青みの灰色など、髪や服は大きな形の塊で作る、平らな下塗り＋単純なアニメ塗り＋少しだけのやわらかいグラデーション、影の色相を少しずらす、表情を伝えるための少しの左右非対称、細部は小さく表示しても読めるように省く
+- 背景：本当の透過、または純白 #FFFFFF（生成りや薄い色にしない）
+- 確認：32・64・128 [px] の丸い枠でも誰か分かるか
+- 注意（2026-12-03 の方針とのずれ）：この資料は「控えめな塗り」で、ユーザー指示の「美少女ゲーム風・グラデーションも使う」とは強さが違う。両立させるときは、グラデーションは髪・目・服の影に少しだけ使い、つや・リムライト・ブルームは足さない
+- 指示文に足す英語の部品（生成の道具に合わせて短くしたもの。Claude の要約）：
+  `hand-drawn 2D digital illustration, natural line-weight variation, warm dark brown lineart, hair built from broad simple shapes, flat base colors with simple cel shading and only a few soft gradients, restrained highlights, subtle facial asymmetry, no strand-by-strand hair, no metallic shine, no overly glossy eyes, no rim light, no bloom, no particles, no plastic skin, pure white #FFFFFF background`
 
 ## 8. 禁止事項
 - 著作権のあるキャラクター・実在の人物・ブランドロゴに似せない（名前を出されても描かない）
