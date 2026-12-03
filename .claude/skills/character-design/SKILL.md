@@ -13,8 +13,8 @@ description: オリジナルキャラクターのデザイン（設定づくり�
 - OSideMedia/higgsfield-ai-prompt-skill `higgsfield-character-design`（MIT, Copyright (c) 2026 O-Side Media）：9つの質問、禁止リスト、灰色背景、口の開閉の寄り、声と動きの固定文
 
 ## 0. 使う道具（ユーザー環境に合わせた割り当て）
-- 生成：Canva `generate-image`（標準）。承認済みの画像は `imageReferences` に MEDIA として渡す（承認画像の media_id を必ず記録する）
-- 背景を透明にする：Canva `remove-background`
+- 生成：Canva `generate-image`（標準）。承認済みの画像は `imageReferences` に MEDIA として渡す（承認画像の media_id を必ず記録する）。Canva の上限時は Hugging Face（カスタムコネクタ）→ Moda の順（詳しくは hkila1023/trendnote20261016 の `image-prompts/SKILL.md`）
+- 背景を透明にする：Canva `remove-background`、または `scripts/make_parts.py`（白い無地の背景のとき）
 - パーツ分け（目・口・髪などを別要素に）：Canva `separate-image-layers`（平面的な絵ほどうまく分かれる）
 - 部分修正・色調整：Adobe（最初に `adobe_mandatory_init`）。全体を作り直さず、直したい箇所だけ直す
 - 動画で動かす：HyperFrames / Remotion（使い分けはスキル video-toolkit に従う）
@@ -81,7 +81,7 @@ SHOT VARIABLE:
 3. 設定画（三面図）：1回の生成で1枚に描く（正面・横・背面＋顔の寄り＋色見本）。別々に生成すると見た目がそろわない。背景は無地の灰色
 4. 承認：設定画の media_id を記録する。以後のすべての生成で `imageReferences` に渡し、「この画像は見た目・衣装・小物の基準としてのみ使う」と範囲を書く
 5. 表情集：承認画像を参照し、1枚の格子状で生成（最低6種：通常・喜び・悲しみ・怒り・驚き・決意。解説役は困惑・得意げ・考え中を追加）
-6. 動画用の差分（動かす場合）：同じ角度・同じ構図で、口を閉じた顔と開いた顔、目を開いた顔と閉じた顔を作る。背景を透明にし、必要ならパーツ分けする
+6. 動画用の差分（動かす場合）：同じ角度・同じ構図で、口を閉じた顔と開いた顔、目を開いた顔と閉じた顔を作る。背景を透明にし、必要ならパーツ分けする（具体的な手順は 7-2）
 7. 立ち絵・ポーズ：承認画像を参照して1枚ずつ作る。変えるのは SHOT VARIABLE だけ
 
 一貫性の段階（ぶれたら一段上げる）：文字のアンカーのみ → 承認画像を参照 → 承認画像の編集（表情・衣装だけ変える） → 画像から動画
@@ -98,8 +98,18 @@ SHOT VARIABLE:
 ## 7. 保存（キャラ台帳）
 キャラごとに1つの台帳を作り、毎回これを読んでから生成する（チャットの記憶に頼らない）。
 - 置き場所：リポジトリ hkila1023/character-design の `characters/<キャラ名>/bible.md`（ひな形は `characters/_template/bible.md`、一覧は `characters/README.md`）。チャンネル専用のキャラも同じ場所に置き、bible.md の「使うチャンネル」に書く
-- 既存の作業：バズのワケの2人のキャラデザ（2026-12-03 開始、案A〜C）は hkila1023/trendnote20261016 の `HANDOVER.md` と `docs/chara-design/` を先に読む
+- 既存の作業：バズのワケの2人のキャラデザ（2026-12-03 開始）は、このリポジトリの `HANDOVER.md` を先に読む
 - 書く項目：設定シート、固定アンカー全文、禁止リスト、色（16進数）、声と動きの固定文、承認画像の media_id とリンク、表情・差分の一覧、更新日
+
+## 7-2. 実況・解説動画の立ち絵（口パク・まばたきの差分）の作り方（2026-12-03 に動作確認）
+実況・解説動画の立ち絵は、目パチ（まばたき）・口パク・表情の差分を持つのが定番。差分は「目を閉じた絵」と「目を開いた絵」のように最低2枚ずつ要る。
+1. 元の立ち絵：Hugging Face（カスタムコネクタ）`mcp__huggingface__gr1_z_image_turbo_generate` で、正面・胸から上・白い無地の背景・目を開けて口を閉じた絵を作る（無料）
+2. 差分：`mcp__huggingface__dynamic_space` の `mcp-tools/FLUX.1-Kontext-Dev` に元の絵の URL を渡し、「口だけ開ける」「目だけ閉じる」をそれぞれ指示する（seed を固定。「他はすべて同じ」と明記）
+3. 合成：AI の編集は絵全体の位置や大きさが少しずれるため、`scripts/make_parts.py` で差分の絵を元の絵に合わせ、口・目の周りだけを元の絵に重ねる（体や髪は1ピクセルも動かない）。背景は透明にし、600×600 [px] の PNG 4枚（normal・normal_talk・blink・blink_talk）を出す
+   - 口・目の探す範囲は環境変数 MOUTH_WIN・EYES_WIN（x0,y0,x1,y1。1024 [px] 四方の座標）で変えられる
+4. 表情の差分（笑顔・驚きなど）も、同じく Kontext で作り、同じ方法で顔の範囲だけ重ねる
+- 動画の道具への入れ方：YMM4 の「動く立ち絵」は、目のパーツを「名前.0.png（閉じ）」「名前.png（開き）」で置く決まり。バズのワケの kit は「<役>_<表情>.png」と口を閉じた「_c」の 600×600・背景透過
+- 参考（未使用）：See-through（アニメ絵1枚をパーツごとの PSD に分ける。Apache-2.0。GitHub shitagaki-lab/see-through）、PachiPakuGen（See-through の PSD から口パク・まばたきの素材を自動生成。MIT。GitHub kazuya-bros/PachiPakuGen）。どちらも GPU のある PC で動かす。Hugging Face のカスタムコネクタからは呼び出せなかった（2026-12-03）
 
 ## 8. 禁止事項
 - 著作権のあるキャラクター・実在の人物・ブランドロゴに似せない（名前を出されても描かない）
