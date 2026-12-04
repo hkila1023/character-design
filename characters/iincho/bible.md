@@ -25,9 +25,7 @@ Original chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sp
 - 色の値は試作の見た目から Claude が仮に決めたもの（ユーザー未確認）
 - 瞳の小さな光の書き方（✦ を両目に入れる／丸い点にする／入れない）はユーザーの決定を待って、この文に足す
 
-## 次に使う指示文（旧・黒髪案。使わない）
-<!-- 以下は旧案 -->
-## 旧（未生成。refs/sd-style.md ＋ 7-3 を反映。※黒髪・眼鏡の部分は 2026-12-04 の方針で差し替えが必要）
+## 旧・黒髪案の指示文（使わない。refs/sd-style.md ＋ 7-3 を反映。※黒髪・眼鏡の部分は 2026-12-04 の方針で差し替えが必要）
 ```text
 Original chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sprite style, full body standing, front view with slight head tilt, small closed-mouth smile. Class representative: long voluminous black hair split into large flowing pointed locks that spread wider than the body, hair color gradient from black at the top to warm dark brown at the tips, scattered soft pale oval highlight spots on the hair, neat blunt bangs, thin rectangular glasses, very large vertically long eyes placed low on the round face, crimson irises with vertical gradient from dark top to bright bottom, one big white catchlight and one small sparkle, thick upper lash line, light blush with small diagonal hatch lines on the cheeks, navy blazer, white shirt, big red ribbon bow, pleated skirt, small hands, tiny feet. Thin reddish-brown lineart with natural line-weight variation, flat base colors with one soft cel shadow tinted purple-pink and a few gentle gradients, thick white sticker outline around the whole character, no rim light, no bloom, pure white #FFFFFF background, no text, no logo, wholesome.
 ```
