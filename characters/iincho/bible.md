@@ -24,7 +24,7 @@
 ## 固定アンカー（案3。2026-12-05 作成。未生成）
 Original chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sprite style. Class representative: shoulder-length pale sky-blue hair (#A9CBE6) fading to silver (#D8DEE6) at the tips, one braid on her right side with a small yellow star-shaped hairpin (#F2C744), neat bangs, hair built from large flowing pointed locks, no glasses, very large vertically long eyes placed low on the round face, violet irises (#6E5FB8) with vertical gradient from dark top to bright bottom, one big white catchlight in each eye and no star-shaped or sparkle highlights, thick upper lash line, light blush with small diagonal hatch lines on the cheeks, navy blue blazer (#27345E, not black), white shirt, big red ribbon bow (#C8323C), navy pleated skirt (#2E3D6B), black socks, brown loafers, small hands, tiny feet.
 - 色の値は試作の見た目から Claude が仮に決めたもの（ユーザー未確認）
-- 制服の部分（navy blue blazer〜brown loafers）は差し替え予定。相方と共通の制服案 `refs/uniform-shared.md`（2026-12-05、未承認）
+- 制服の部分（navy blue blazer〜brown loafers）は差し替え予定。相方と共通の制服案 `refs/uniform-shared.md`（2026-12-05 01:35 の白基調の版、未承認）
 
 ## 旧・黒髪案の指示文（使わない。refs/sd-style.md ＋ 7-3 を反映。※黒髪・眼鏡の部分は 2026-12-04 の方針で差し替えが必要）
 ```text
