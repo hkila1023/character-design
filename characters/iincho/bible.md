@@ -13,7 +13,8 @@
 - 黒髪と地味な眼鏡（細い四角の眼鏡）はやめる（2026-12-04 00:17）
 - 試作3案から案3（水色〜銀の髪・片側の三つ編み＋星のヘアピン・眼鏡なし・すみれ色の目）に決定（2026-12-05 00:20）
 - 試作は不要。画像の生成はユーザーが指示するまで行わない（2026-12-05 00:20）
-- 瞳の中の小さな光（試作では片目だけ ✦ の形になった）の扱いは未決定（2026-12-05）
+- 瞳に ✦ を入れない（2026-12-05 01:28）。各目に大きな白い光を1つだけ入れる
+- 制服が地味。アニメ・ゲームのかわいい制服を調べて直す（2026-12-05 01:28。調査は refs/uniform-research.md）。制服案は未決定
 
 ## 設定（短い版）
 - 役割：解説役（しっかり者）
@@ -21,9 +22,9 @@
 - 声の候補：VOICEVOX 雨晴はう（やわらかく丁寧）
 
 ## 固定アンカー（案3。2026-12-05 作成。未生成）
-Original chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sprite style. Class representative: shoulder-length pale sky-blue hair (#A9CBE6) fading to silver (#D8DEE6) at the tips, one braid on her right side with a small yellow star-shaped hairpin (#F2C744), neat bangs, hair built from large flowing pointed locks, no glasses, very large vertically long eyes placed low on the round face, violet irises (#6E5FB8) with vertical gradient from dark top to bright bottom, one big white catchlight in each eye, thick upper lash line, light blush with small diagonal hatch lines on the cheeks, navy blue blazer (#27345E, not black), white shirt, big red ribbon bow (#C8323C), navy pleated skirt (#2E3D6B), black socks, brown loafers, small hands, tiny feet.
+Original chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sprite style. Class representative: shoulder-length pale sky-blue hair (#A9CBE6) fading to silver (#D8DEE6) at the tips, one braid on her right side with a small yellow star-shaped hairpin (#F2C744), neat bangs, hair built from large flowing pointed locks, no glasses, very large vertically long eyes placed low on the round face, violet irises (#6E5FB8) with vertical gradient from dark top to bright bottom, one big white catchlight in each eye and no star-shaped or sparkle highlights, thick upper lash line, light blush with small diagonal hatch lines on the cheeks, navy blue blazer (#27345E, not black), white shirt, big red ribbon bow (#C8323C), navy pleated skirt (#2E3D6B), black socks, brown loafers, small hands, tiny feet.
 - 色の値は試作の見た目から Claude が仮に決めたもの（ユーザー未確認）
-- 瞳の小さな光の書き方（✦ を両目に入れる／丸い点にする／入れない）はユーザーの決定を待って、この文に足す
+- 制服の部分（navy blue blazer〜brown loafers）は地味なため差し替え予定（制服案の決定待ち）
 
 ## 旧・黒髪案の指示文（使わない。refs/sd-style.md ＋ 7-3 を反映。※黒髪・眼鏡の部分は 2026-12-04 の方針で差し替えが必要）
 ```text
