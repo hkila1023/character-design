@@ -34,7 +34,7 @@ TOI
 - Outfit:
   - Short cropped white jacket (#F9F9FC) with small lapels, worn open, its hem ending a little above the waist so the loose, untucked navy shirt shows below it. Long jacket sleeves reaching the wrists, with the navy shirt cuffs showing slightly at the wrists.
   - Small gray star school emblem (#9A9AA8) on the left chest of the jacket (the viewer's right).
-  - Very dark navy collared shirt (#1C2333, almost black), buttoned up to the collar, worn untucked. The shirt keeps exactly the same hem shape as in the reference image: straight sides and a front hem that comes down to two points with a small notch at the center front. Only its length changes: the whole shirt is longer and hangs loose outside the slacks, its hem points ending a little below the hips, well below the jacket hem, covering the waistband of the slacks completely; the light gray slacks appear only below the shirt hem, with a soft shadow just under the hem.
+  - Very dark navy collared shirt (#1C2333, almost black), buttoned up to the collar, worn untucked. The shirt keeps exactly the same hem shape as in the reference image: straight sides and a front hem that comes down to two points with a small notch at the center front. Only its length changes, and only a little: the shirt is just slightly longer than in the reference and hangs loose outside the slacks, its hem points ending just below the top of the slacks, so the waistband of the slacks is hidden under the shirt; the light gray slacks appear below the shirt hem, with a soft shadow just under the hem. The shirt stays short and does not reach the hips.
   - Sky-blue necktie (#7FB2DE) with a neat small knot at the collar, the tip ending at the waist.
   - Straight light gray slacks (#D8D8E0) reaching the shoes.
   - Dark brown loafers (#5B3A29).
@@ -60,5 +60,5 @@ KEY POINTS TO GET EXACTLY RIGHT
 4. The same layered wolf cut as in the reference, unchanged, with the longest tails ending at armpit height.
 5. Full-rim glasses: a closed rim on all four sides of each lens, a bridge, and temple arms going straight into the hair; see-through lenses with no shine marks.
 6. Each eye with one big oval and one small round pure-white highlight on the iris; two short bold pointed upper lashes growing out of the outer end of the upper eyelid line at the lid's height, and two tiny thin lower lashes.
-7. The navy shirt with the same pointed two-tip hem as in the reference, only longer and worn untucked: the hem hangs loose over the top of the slacks and hides the waistband.
+7. The navy shirt with the same pointed two-tip hem as in the reference, only slightly longer and worn untucked: the hem hangs just over the top of the slacks and hides the waistband.
 8. The glasses' top rim is a solid black bar with no white line on it.
