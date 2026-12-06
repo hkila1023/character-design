@@ -12,18 +12,21 @@
 - 瞳に ✦ を入れない（委員長と同じ。2026-12-05 01:28）
 - 目はぱっちりしたジト目、見た目は中性寄りにする（2026-12-06 12:29）
   - 解釈（Claude）：目は大きいまま、上まぶたを水平に下ろして瞳の上 1/3 ほどを隠す。普段の顔をこの目にする（表情集の「通常」もジト目）
-  - 中性寄りの解釈（Claude）：まつ毛を細く短くし、頬の斜線をなくし、目を縦長から少し横長に寄せる。髪型とスカート／スラックスはユーザーに確認中
+  - 中性寄りの解釈（Claude）：まつ毛を細く短くし、頬の斜線をなくし、目を縦長から少し横長に寄せる。
+- 髪型：肩くらいの長さのウルフカット＋小さな結び目を1つ（2026-12-06 12:35）。性別：女性（同）。服装は試作で決める（同）
 
 ## 見た目（試作の案2から。制服は共通の制服に差し替え）
-- 髪：淡いピンク #F4A9BE、毛先はローズ #D9667F。ツーサイドアップ＋紺の小さなリボン
+- 髪：淡いピンク #F4A9BE、毛先はローズ #D9667F。肩くらいのウルフカット＋小さな結び目1つ（2026-12-06 にツーサイドアップから変更）
 - 眼鏡：赤い丸縁 #D23A3A（目立つ小物として残す）
 - 目：緑 #3FA58E
 - 色の値は試作の見た目から Claude が仮に決めたもの（ユーザー未確認）
 
 ## 固定アンカー（未生成）
 ```text
-Original chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sprite style. Partner character: medium-long soft pastel pink hair (#F4A9BE) fading to rose (#D9667F) at the tips, two-side-up style with small navy ribbons, airy bangs, hair built from large rounded pointed locks, round red-framed glasses (#D23A3A), large wide-open eyes with a flat, half-lowered upper eyelid covering the top third of the iris (big deadpan jito-me, calm half-lidded look) as the default face, eyes slightly wider than tall, teal-green irises (#3FA58E) with vertical gradient from dark top to bright bottom, one big white catchlight in each eye and no star-shaped or sparkle highlights, thin short upper lash line, no blush hatch lines, slightly androgynous look, small hands, tiny feet. [UNIFORM: refs/uniform-shared.md の共通部分＋相方の着こなし]
+Original chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sprite style. Partner character: soft pastel pink hair (#F4A9BE) fading to rose (#D9667F) at the tips, shoulder-length layered wolf cut with choppy pointed ends and one small short tied tuft on the side, airy uneven bangs, hair built from large simple pointed locks, female, round red-framed glasses (#D23A3A), large wide-open eyes with a flat, half-lowered upper eyelid covering the top third of the iris (big deadpan jito-me, calm half-lidded look) as the default face, eyes slightly wider than tall, teal-green irises (#3FA58E) with vertical gradient from dark top to bright bottom, one big white catchlight in each eye and no star-shaped or sparkle highlights, thin short upper lash line, no blush hatch lines, slightly androgynous look, small hands, tiny feet. [UNIFORM: refs/uniform-shared.md の共通部分＋相方の着こなし]
 ```
 
 ## 試作
+- 服装の試作（2026-12-06 12時台。ユーザー指示「服装：簡単に試作をしてみて」）：Moda のキャンバス「相方 服装の試作 2026-12-06」 https://moda.app/canvas/6575a2d5-1c98-47e3-b9fe-88214d771561 （非公開）。A＝プリーツスカート、B＝スラックス。道具は Moda（Canva はクレジット上限、Hugging Face は安全フィルターで拒否）
+  - 結果：ジト目・ウルフカット・赤い丸眼鏡は指定どおり。白い短いジャケットは描かれず、セーラー服の上にカーディガンを着た形になった。リボンタイは水色のスカーフ結びになった。結び目の位置が A は向かって右、B は向かって左でそろっていない。B は襟が灰色になった
 - 委員長の台帳の「試作」案2（Moda のキャンバス 2ページ目）
