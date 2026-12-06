@@ -10,6 +10,7 @@
 - 画風・塗り・頭身は委員長と同じ（委員長の台帳の「方針」、`refs/sd-style.md`、手順書 7-3）
 - 試作は不要。画像の生成はユーザーが指示するまで行わない（2026-12-05 00:20）
 - 瞳に ✦ を入れない（委員長と同じ。2026-12-05 01:28）
+- 生成する絵は白フチなし。白フチは必要なときだけスクリプトで付ける（2026-12-06 14:47）
 - 目はぱっちりしたジト目、見た目は中性寄りにする（2026-12-06 12:29）
   - 解釈（Claude）：目は大きいまま、上まぶたを水平に下ろして瞳の上 1/3 ほどを隠す。普段の顔をこの目にする（表情集の「通常」もジト目）
   - 中性寄りの解釈（Claude）：まつ毛を細く短くし、頬の斜線をなくし、目を縦長から少し横長に寄せる。
@@ -17,6 +18,7 @@
 - 服装：スラックス（試作 B）＋シャツ（色は未決定）＋ネクタイ（委員長の髪の色）＋白い短いジャケット（2026-12-06 12:57）。詳細は `refs/uniform-shared.md` の「相方の服装」（2026-12-06 14:41 承認）
 - 2026-12-06 13:59 の修正：ジト目は2人の試作の程度でよい／上下に少しまつ毛を足す／瞳の光は両目に入れる／結び目（ハーフツイン）なし／髪は肩に付くくらい／瞳の色は委員長の髪の色（水色）／線は参考元のように外周を太く、強弱を付ける
 - シャツは黒に近い紺 #1C2333。眼鏡は黒縁にし、丸眼鏡はやめる。セーラー襟とカーディガンは外す（2026-12-06 13:20）
+- ジャケットの丈をもう少し短くする：腰より少し上で終わり、下に紺のシャツが見える（2026-12-06 14:47）
 
 ## 見た目（試作の案2から。制服は共通の制服に差し替え）
 - 髪：淡いピンク #F4A9BE、毛先はローズ #D9667F。肩に付くくらいのウルフカット。結び目はなし（2026-12-06 13:59）
@@ -24,9 +26,9 @@
 - 目：水色 #A9CBE6（委員長の髪の色。2026-12-06 13:59 に緑から変更）
 - 色の値は試作の見た目から Claude が仮に決めたもの（ユーザー未確認）
 
-## 固定アンカー（2026-12-06 13:59 の修正を反映。未生成）
+## 固定アンカー（2026-12-06 14:47 の修正を反映。未生成）
 ```text
-Original chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sprite style, drawn exactly like the reference SD sprite style (refs/sd-style.md). Partner character, female, slightly androgynous look: soft pastel pink hair (#F4A9BE) fading to rose (#D9667F) at the tips, short layered wolf cut whose ends just touch the shoulders and are not longer, choppy pointed ends, no tied tufts, no pigtails, airy uneven bangs, hair built from large simple pointed locks, black-framed glasses with slightly squared non-round lenses (#1E1E24), large wide-open eyes with a flat, slightly lowered upper eyelid (big calm half-lidded jito-me), eyes slightly wider than tall, sky-blue irises (#A9CBE6) with vertical gradient from deeper blue (#5E8FC0) at the top to light blue at the bottom, one big white highlight plus one small round white highlight in BOTH eyes, no star-shaped or sparkle highlights, a few short upper lashes and only two or three tiny lower lashes (keep the androgynous look), no blush hatch lines. White-based school outfit: short cropped white jacket (#FAFAF7) worn open, ending at the waist, very dark navy collared shirt (#1C2333, almost black), sky-blue necktie (#7FB2DE), small gray star school emblem on the jacket, straight light gray slacks (#D8D8E0), dark brown loafers (#5B3A29). Lineart: thick outer contour line around the silhouette, thinner inner lines, clear line-weight variation (thicker in shadows and at overlaps, tapering at the ends), warm reddish-brown line color, soft lavender-gray cel shadows (#E4E0EC) on the white fabric, thick white sticker outline outside the contour, small hands, tiny feet.
+Original chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sprite style, drawn exactly like the reference SD sprite style (refs/sd-style.md). Partner character, female, slightly androgynous look: soft pastel pink hair (#F4A9BE) fading to rose (#D9667F) at the tips, short layered wolf cut whose ends just touch the shoulders and are not longer, choppy pointed ends, no tied tufts, no pigtails, airy uneven bangs, hair built from large simple pointed locks, black-framed glasses with slightly squared non-round lenses (#1E1E24), large wide-open eyes with a flat, slightly lowered upper eyelid (big calm half-lidded jito-me), eyes slightly wider than tall, sky-blue irises (#A9CBE6) with vertical gradient from deeper blue (#5E8FC0) at the top to light blue at the bottom, one big white highlight plus one small round white highlight in BOTH eyes, no star-shaped or sparkle highlights, a few short upper lashes and only two or three tiny lower lashes (keep the androgynous look), no blush hatch lines. White-based school outfit: short cropped white jacket (#FAFAF7) worn open, hem ending a little above the waist so the dark navy shirt shows below it, very dark navy collared shirt (#1C2333, almost black), sky-blue necktie (#7FB2DE), small gray star school emblem on the jacket, straight light gray slacks (#D8D8E0), dark brown loafers (#5B3A29). Lineart: thick outer contour line around the silhouette, bold lines around each part (hair, face, clothes), very thin and lighter lines for hair strands and fabric wrinkles, clear line-weight variation (thicker on the shadow side and at overlaps, thinner on the lit side, tapering at the ends), warm reddish-brown line color, soft lavender-gray cel shadows (#E4E0EC) on the white fabric, no white sticker outline, plain flat light background, small hands, tiny feet.
 ```
 - 頬の斜線なし（2026-12-06 14:13 決定）。瞳のハイライトは大きい光＋小さな丸い光（同）。タイと瞳が同じ色でよい（同）
 

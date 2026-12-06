@@ -126,11 +126,16 @@ SHOT VARIABLE:
   `hand-drawn 2D digital illustration, natural line-weight variation, warm dark brown lineart, hair built from broad simple shapes, flat base colors with simple cel shading and only a few soft gradients, restrained highlights, subtle facial asymmetry, no strand-by-strand hair, no metallic shine, no overly glossy eyes, no rim light, no bloom, no particles, no plastic skin, pure white #FFFFFF background`
 
 ## 7-4. 線と白フチ（参考元の再現。2026-12-06 調査 `refs/illustration-study.md`）
-- 線は外周を太く、内側（髪の流れ・服のしわ・小物）を細く。影の側と重なりは太く、光の側は細く。線の色は赤みのこげ茶
-- 指示文に必ず入れる：`thick outer contour line around the silhouette, thinner inner lines, clear line-weight variation`
-- 外周線と白フチは、透過にした絵から `scripts/sticker_outline.py` で後から付ける（2人とも同じ値。既定は外周 6 [px]・白フチ 14 [px]、1024 [px] 四方の絵）。生成で太さがそろわなくても、ここでそろう
-  - 2026-12-06 に実際の生成画像で確認済み。背景透過の後は `--inset 2` を付ける（白いにじみが外周線の内側に細い線として残るため）。単色背景に並んだ絵は先に `scripts/cut_from_sheet.py` で1人ずつ切り出す（既存の白フチもはがす）
-  - 太さの目安：MediBang の講座では 1200×1600 [px] の絵で、ちびキャラの線 4・8・12 [px]（12 [px] はグッズ・マスコット向き）。高さ約 870 [px] の立ち絵では 12 [px] が約 6.5 [px] に当たり、既定の 6 [px] はこの段に近い
+- 線は外周を太く、パーツ（髪・顔・服）の輪郭も太め、内側（髪の流れ・服のしわ・小物）は細く薄く。影の側と重なりは太く、光の側は細く、線の端は細く抜く。線の色は赤みのこげ茶
+- 指示文に必ず入れる：`thick outer contour line around the silhouette, bold lines around each part (hair, face, clothes), very thin and lighter lines for hair strands and fabric wrinkles, clear line-weight variation`
+- 白フチ：生成する絵には描かせない（指示文に `no white sticker outline, plain flat light background`）。動画などで必要なときだけ、スクリプトで付ける（2026-12-06 14:47 ユーザー決定）
+- 外周線（と必要なら白フチ）は、透過にした絵から `scripts/sticker_outline.py` で後から付ける（2人とも同じ値）。生成で太さがそろわなくても、ここでそろう
+  - 単色背景に並んだ絵は、先に `scripts/cut_from_sheet.py` で1人ずつ切り出す
+  - 標準の値（高さ約 870 [px] の立ち絵）：`--inset 2 --line 6 --vary 0.5 --light 135 --taper 24`。白フチが要るときだけ `--white 14` を足す
+  - `--vary`：影の側（光の反対）を太く、光の側を細くする。0.5 で基準の 0.5〜1.5 倍（実画像で光の側 3〜4 [px]、影の側 7〜8 [px] を確認）。`--light` は光の来る向き [度]（135＝左上）
+  - `--taper`：毛先など細く飛び出た所で線を細くする（入り抜きの代わり）
+  - 太さの目安：MediBang の講座では 1200×1600 [px] の絵で、ちびキャラの線 4・8・12 [px]（12 [px] はグッズ・マスコット向き）。高さ約 870 [px] では 12 [px] が約 6.5 [px] に当たる
+  - スクリプトが扱えるのはシルエットの外周だけ。パーツの輪郭と内側の線の強弱は、生成の指示文で出す
 - 2人を並べる絵は1回の生成で描く（画風がそろう）。単独の絵は承認画像を reference_images に渡す
 
 ## 7-5. パーツ構成（動画用の立ち絵）
