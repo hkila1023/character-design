@@ -14,6 +14,7 @@ description: オリジナルキャラクターのデザイン（設定づくり�
 - Prompt Shelf「キャラクターイラスト」（https://character.prompt.enadorry.dev/ 、ライセンス記載なし）：AI感を抜く指定（7-3）
 
 ## 0. 使う道具（ユーザー環境に合わせた割り当て）
+- 2026-12-06 時点：Canva はクレジット上限、Hugging Face は上限と拒否のため使わない（CLAUDE.md）。生成・編集・背景透過は Moda（canvas_edit_image。モデルは nano-banana-lite が既定、上位に nano-banana・nano-banana-pro。reference_images に承認画像を渡せる）
 - 生成：Canva `generate-image`（標準）。承認済みの画像は `imageReferences` に MEDIA として渡す（承認画像の media_id を必ず記録する）。Canva の上限時は Hugging Face（カスタムコネクタ）→ Moda の順（詳しくは hkila1023/trendnote20261016 の `image-prompts/SKILL.md`）
 - 背景を透明にする：Canva `remove-background`、または `scripts/make_parts.py`（白い無地の背景のとき）
 - パーツ分け（目・口・髪などを別要素に）：Canva `separate-image-layers`（平面的な絵ほどうまく分かれる）
@@ -123,6 +124,17 @@ SHOT VARIABLE:
 - 注意（2026-12-03 の方針とのずれ）：この資料は「控えめな塗り」で、ユーザー指示の「美少女ゲーム風・グラデーションも使う」とは強さが違う。両立させるときは、グラデーションは髪・目・服の影に少しだけ使い、つや・リムライト・ブルームは足さない
 - 指示文に足す英語の部品（生成の道具に合わせて短くしたもの。Claude の要約）：
   `hand-drawn 2D digital illustration, natural line-weight variation, warm dark brown lineart, hair built from broad simple shapes, flat base colors with simple cel shading and only a few soft gradients, restrained highlights, subtle facial asymmetry, no strand-by-strand hair, no metallic shine, no overly glossy eyes, no rim light, no bloom, no particles, no plastic skin, pure white #FFFFFF background`
+
+## 7-4. 線と白フチ（参考元の再現。2026-12-06 調査 `refs/illustration-study.md`）
+- 線は外周を太く、内側（髪の流れ・服のしわ・小物）を細く。影の側と重なりは太く、光の側は細く。線の色は赤みのこげ茶
+- 指示文に必ず入れる：`thick outer contour line around the silhouette, thinner inner lines, clear line-weight variation`
+- 外周線と白フチは、透過にした絵から `scripts/sticker_outline.py` で後から付ける（2人とも同じ値。既定は外周 6 [px]・白フチ 14 [px]、1024 [px] 四方の絵）。生成で太さがそろわなくても、ここでそろう
+- 2人を並べる絵は1回の生成で描く（画風がそろう）。単独の絵は承認画像を reference_images に渡す
+
+## 7-5. パーツ構成（動画用の立ち絵）
+- 形は YMM4 の「動く立ち絵」に合わせる：「眉」「目」「口」「髪」「顔色」「体」「他」「後」の8フォルダ。目は「名前.0.png（閉じ）」「名前.png（開き）」、口は「名前.0.png（閉じ）」「名前.png（開き）」、中間は「名前.1.png」…。全パーツを同じキャンバスの大きさ・位置で透過 PNG にする
+- 人の手でパーツを分けるときの基準は Live2D 公式：前髪・横・後ろ髪／まつ毛・瞳・白目／眉／口（上唇・下唇・口の中）／首は大きめ／隠れる所は塗り足す
+- AI でのパーツ分け（See-through、Qwen-Image-Layered）は GPU が要り、今は使えない。差分は 7-2 の方法（編集→ make_parts.py で顔の周りだけ重ねる）を Moda の edit で行う
 
 ## 8. 禁止事項
 - 著作権のあるキャラクター・実在の人物・ブランドロゴに似せない（名前を出されても描かない）
