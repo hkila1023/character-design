@@ -1,0 +1,78 @@
+Draw an original character design illustration of two chibi SD anime girls standing side by side on a plain background. Clean digital anime illustration with crisp smooth lines, flat clean color areas and soft gradients, in the style of a Japanese bishoujo-game SD sprite. The image contains only the two girls and the plain background, with no lettering.
+
+COMPOSITION AND POSE
+- Both girls are shown full body from the top of the hair to the soles of the shoes, centered vertically, with clear empty background above the hair and below the shoes.
+- Shirube stands on the left half of the image and Toi on the right half. A clear gap of plain background, at least as wide as one hand, separates them; their hair and bodies stay apart.
+- Gentle three-quarter front view: Shirube's body and face turn slightly to the viewer's right, toward Toi; Toi's body and face turn slightly to the viewer's left, toward Shirube. Both look toward the viewer.
+- Both stand straight and relaxed with feet slightly apart, both feet on the same ground line, arms hanging relaxed at their sides and held slightly away from the body so a little background shows between each arm and the torso, hands open and relaxed.
+
+PROPORTIONS (the same for both girls)
+- Exactly 2 heads tall: the head including the hair, from the top of the hair to the chin, is as tall as the whole body from the chin to the soles of the shoes (a 1:1 ratio).
+- Both heads are the same size. The head is clearly wider than the shoulders. Very short neck. Small slim torso; the legs from the hem of the skirt or the waist of the slacks to the soles are about as long as the torso. Short chubby arms ending at the upper thigh. Small hands with short simple fingers. Tiny feet.
+
+FACE (shared)
+- Big round soft face with a small rounded chin. Fair warm skin (#FFF0E6) with soft peach skin shadows (#F5D3C3) under the bangs, under the chin and on the neck.
+- Very large vertically long eyes, each about as tall as one fifth of the head, set low on the face with the eye centers a little below the middle of the head and wide apart, with about one eye-width between them.
+- Irises with a vertical gradient from a darker top to a lighter bottom, a dark round pupil, and a thin darker ring around the iris. Every eye of both girls has the same two bright pure-white highlights: one big oval highlight at the upper left of the iris and one small round highlight at the lower right, the same size and position in all four eyes, only simple round and oval highlights.
+- Thick upper eyelid line, thin short soft eyebrows placed high above the eyes, a tiny dot-like nose, a small simple mouth.
+
+HAIR (shared rendering)
+- Voluminous hair split into large pointed locks, each lock shaded with a darker tone under the bangs and on the lower right, a color gradient toward the tips, and a few soft pale oval shine spots on the upper left of the head.
+
+ON THE LEFT, SHIRUBE (class representative)
+- Hair color: pale sky-blue (#A9CBE6) fading to silver (#D8DEE6) at the tips, with soft periwinkle shadows (#8EAFD6).
+- Hair shape: long, straight, smooth and silky, reaching her waist. Neat straight-cut bangs ending just above the eyebrows, the eyebrows and eyes fully visible. The side locks beside the face fall straight down past the shoulders. The back hair falls straight down behind her in smooth vertical locks, spreading only a little wider than her shoulders. Every hair end points straight down with a neat, slightly tapered tip, close to her body, giving a calm, tidy silhouette.
+- Braid: one thin three-strand braid on her own right side (the viewer's left). Her small ears peek out from the side hair. The braid starts low, from under and behind her right ear at the back of the head; the hair above the ear stays smooth and straight. The braid hangs down in front of her right shoulder and ends at chest height with a small pale gold star-shaped hair tie (#E3CF8F), about the size of her eye, her only hair accessory.
+- Eyebrows: thin, pale blue-gray (#8FAFCB).
+- Tear mole: one small tear mole, a round dot in the same warm reddish-brown as the lineart (#6B3A2E), just below the outer corner of the eye on the viewer's left, the eye on the same side as the braid; her other cheek is clear.
+- Eyes: pink irises (#F4A9BE) shading from deep rose (#D9667F) at the top to light pink at the bottom, dark rose pupils, thick upper lash line.
+- Cheeks: light pink blush (#F6B6BE) with three small diagonal hatch lines on each cheek.
+- Expression: small calm closed-mouth smile with gently curved eyes still open.
+- Outfit: white sailor school uniform worn on its own, with no jacket.
+  - White sailor blouse (#FAFAF7) with a large white sailor collar trimmed with two thin charcoal-gray stripes (#4A4A58) along its edge, the collar forming a V at the front.
+  - Pink scarf (#EE8FAA) tied in a single knot at the bottom of the V, two short ends hanging down to mid-chest.
+  - Small gray star school emblem (#9A9AA8) on the left chest of the blouse (the viewer's right).
+  - Long sleeves reaching the wrists, plain white like the blouse, including the cuffs.
+  - Light gray pleated skirt (#D8D8E0) with two thin charcoal stripes (#4A4A58) near the hem, the hem ending at mid-thigh.
+  - Black knee socks (#2A2A33) reaching just below the knees, with a little bare skin showing between the skirt hem and the socks.
+  - Dark brown loafers (#5B3A29).
+
+ON THE RIGHT, TOI (her partner, female with a slightly androgynous look)
+- Hair color: soft pastel pink (#F4A9BE) fading to rose (#D9667F) at the tips, with soft rose shadows (#E58DA5).
+- Hair shape: a short-to-medium layered wolf cut with volume at the crown and lighter, thinner layers below. The longest locks end at the upper chest, at armpit height, well above the elbows; her hair is clearly much shorter than Shirube's hair. Choppy pointed ends that flick slightly outward at the sides. Airy uneven bangs falling to the top of the glasses frame, partly covering the eyebrows, with the eyes fully visible. All hair loose and untied.
+- Eyebrows: thin, rose (#C9637A), partly hidden by the bangs.
+- Glasses: black-framed glasses (#1E1E24) with slightly squared rectangular lenses, each lens a little wider than the eye. A simple frame made only of the two rims of even medium thickness, one plain straight bridge between the lenses, and thin temple arms that run straight back into the hair at eye level; the area beside each lens is clean, only hair and skin. The lenses are completely clear and transparent, and both eyes are fully visible through them with their bright white highlights.
+- Eyes: very large vertically long eyes with a flat, slightly lowered upper eyelid covering the top third of the iris (big calm half-lidded jito-me). Sky-blue irises (#A9CBE6) shading from deeper blue (#5E8FC0) at the top to light blue at the bottom, dark navy pupils, each eye with the same two bright pure-white highlights as Shirube, clearly visible.
+- Eyelashes: at the outer corner of each eye, two clearly defined, bold upper lashes flicking outward above the lid line, and two small, smaller lower lashes at the outer corner of each lower lid, short and few.
+- Cheeks: only a faint smooth blush (#F8C6C6).
+- Expression: small neutral closed mouth, calm and slightly sleepy look.
+- Outfit:
+  - Short cropped white jacket (#FAFAF7) with small lapels, worn open, its hem ending a little above the waist so the very dark navy shirt shows below it. Long jacket sleeves reaching the wrists, with the navy shirt cuffs showing slightly at the wrists.
+  - Small gray star school emblem (#9A9AA8) on the left chest of the jacket (the viewer's right).
+  - Very dark navy collared shirt (#1C2333, almost black), buttoned up to the collar.
+  - Sky-blue necktie (#7FB2DE) with a neat small knot at the collar, the tip ending at the waist.
+  - Straight light gray slacks (#D8D8E0) reaching the shoes.
+  - Dark brown loafers (#5B3A29).
+
+LINEART (both girls)
+- Three weights, warm reddish-brown (#6B3A2E):
+  - the thickest line around each whole silhouette;
+  - medium lines for the outline of each part (face contour, bangs and each hair lock, ears, collars, sleeves, scarf, jacket, necktie, skirt and slacks, hands and shoes) and for the thick upper eyelids;
+  - the thinnest, lighter lines for hair strands, fabric wrinkles, pleats, lower eyelids, eyebrows, nose and mouth.
+- Every line swells on the shadow side (lower right), where one form overlaps another and where lines meet, and becomes very thin on the lit side (upper left). Hair tips and wrinkle lines taper to sharp points at both ends. The glasses frame and the star emblems keep an even width.
+
+COLORING (both girls)
+- Soft light from the upper left; shadows on the lower right side of each form.
+- Anime cel shading with one or two shadow tones softly blended with gentle airbrush gradients, shadows tinted lavender-purple, soft lavender-gray cel shadows (#E4E0EC) on the white fabric, clean matte colors and simple large shapes.
+
+BACKGROUND
+- Plain flat light gray (#E6E6EA) filling the whole image; the thick outer contour is the final edge of each character.
+
+KEY POINTS TO GET EXACTLY RIGHT
+1. Both girls exactly 2 heads tall: head (top of hair to chin) and body (chin to soles) the same height.
+2. Shirube: straight smooth hair with every end pointing straight down; one braid starting under and behind her right ear (the viewer's left), hanging in front of the shoulder to chest height, star tie at its tip.
+3. Shirube: the tear mole under the eye on the viewer's left, the same side as the braid.
+4. Toi: hair ends at armpit height, much shorter than Shirube's hair.
+5. Toi: clear lenses with both eyes fully visible, each eye with one big oval and one small round white highlight; two bold upper lashes and two small lower lashes at each outer corner.
+6. Toi: glasses frame of only rims, bridge and temple arms.
+7. A clear gap between the two girls; feet on the same ground line; arms slightly away from the body.
