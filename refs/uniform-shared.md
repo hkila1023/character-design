@@ -16,11 +16,11 @@
 
 ## 相方の服装（2026-12-06 12:57 ユーザー指示。上の共通の決まりより優先）
 - スラックス：明るい灰色 #D8D8E0（試作 B で決定）
-- シャツ：色は未決定
+- シャツ：黒に近い紺 #1C2333（2026-12-06 13:20）
 - ネクタイ：委員長の髪の色（水色 #7FB2DE）。リボンタイではなく普通のネクタイ
 - 上着：白い短い丈のジャケット #FAFAF7
-- セーラー襟とクリーム色のカーディガンは、指示に入っていないため外した（ユーザーに確認中）
-- 英語の部品：`white-based school outfit: short cropped white jacket worn open, [SHIRT COLOR] collared shirt, sky-blue necktie (#7FB2DE), straight light gray slacks (#D8D8E0), dark brown loafers, soft lavender-gray cel shadows on the white fabric`
+- セーラー襟とクリーム色のカーディガンは外す（2026-12-06 13:20 ユーザー了承）
+- 英語の部品：`white-based school outfit: short cropped white jacket worn open, very dark navy collared shirt (#1C2333, almost black), sky-blue necktie (#7FB2DE), straight light gray slacks (#D8D8E0), dark brown loafers, soft lavender-gray cel shadows on the white fabric`
 
 ## 相手の色のワンポイント（リボンタイ）
 | | 委員長（水色〜銀の髪） | 相方（ピンクの髪） |
@@ -31,7 +31,7 @@
 | | 委員長 | 相方 |
 |---|---|---|
 | 着方 | きちんと着る。ジャケットの前を留める | 上の「相方の服装」に従う |
-| 小物 | 左腕に白い腕章（無地） | 赤い丸眼鏡 |
+| 小物 | 左腕に白い腕章（無地） | 黒縁の眼鏡（丸ではない） |
 | 靴下 | 黒のハイソックス #2A2A33 | スラックスのため見えにくい（白） |
 
 ## 英語の部品（固定アンカーの制服部分に入れる）

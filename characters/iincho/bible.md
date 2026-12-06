@@ -2,7 +2,7 @@
 
 - 使うチャンネル：バズのワケ（解説役の候補。ユーザー未決定）
 - 状態：（2026-12-05）案3に決定。固定アンカーを書き直し済み、画像は未生成。以下は以前の状態 → SD・美少女ゲーム風の元の立ち絵（通常）を作成済み。参考画像の特徴を入れた指示文での描き直しと、口パク・まばたきの差分は未作成（Hugging Face の無料枠の上限のため保留）。未承認
-- 更新日：2026-12-05
+- 更新日：2026-12-06
 
 ## 方針（ユーザー指示 2026-12-03）
 - 使うのは SD キャラ（23:36）
@@ -21,10 +21,10 @@
 - 性格：まじめだが、褒められると照れる
 - 声の候補：VOICEVOX 雨晴はう（やわらかく丁寧）
 
-## 固定アンカー（案3。2026-12-05 作成。未生成）
-Original chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sprite style. Class representative: shoulder-length pale sky-blue hair (#A9CBE6) fading to silver (#D8DEE6) at the tips, one braid on her right side with a small yellow star-shaped hairpin (#F2C744), neat bangs, hair built from large flowing pointed locks, no glasses, very large vertically long eyes placed low on the round face, violet irises (#6E5FB8) with vertical gradient from dark top to bright bottom, one big white catchlight in each eye and no star-shaped or sparkle highlights, thick upper lash line, light blush with small diagonal hatch lines on the cheeks, navy blue blazer (#27345E, not black), white shirt, big red ribbon bow (#C8323C), navy pleated skirt (#2E3D6B), black socks, brown loafers, small hands, tiny feet.
+## 固定アンカー（案3。2026-12-05 作成、2026-12-06 制服を反映。未生成）
+Original chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sprite style. Class representative: shoulder-length pale sky-blue hair (#A9CBE6) fading to silver (#D8DEE6) at the tips, one braid on her right side with a small yellow star-shaped hairpin (#F2C744), neat bangs, hair built from large flowing pointed locks, no glasses, very large vertically long eyes placed low on the round face, violet irises (#6E5FB8) with vertical gradient from dark top to bright bottom, one big white catchlight in each eye and no star-shaped or sparkle highlights, thick upper lash line, light blush with small diagonal hatch lines on the cheeks, white-based school uniform: short cropped white jacket (#FAFAF7) neatly buttoned with a large white sailor collar trimmed with two thin charcoal-gray stripes (#4A4A58), small gray star school emblem on the chest, pink ribbon tie (#EE8FAA), light gray pleated skirt (#D8D8E0) with one charcoal stripe near the hem, plain white armband on the left arm, black knee socks (#2A2A33), dark brown loafers (#5B3A29), soft lavender-gray cel shadows (#E4E0EC) on the white fabric, small hands, tiny feet.
 - 色の値は試作の見た目から Claude が仮に決めたもの（ユーザー未確認）
-- 制服の部分（navy blue blazer〜brown loafers）は差し替え予定。相方と共通の制服案 `refs/uniform-shared.md`（2026-12-05 01:35 の白基調の版、未承認）
+- 制服は `refs/uniform-shared.md`（白基調、ピンクのリボンタイ）を 2026-12-06 に反映
 
 ## 旧・黒髪案の指示文（使わない。refs/sd-style.md ＋ 7-3 を反映。※黒髪・眼鏡の部分は 2026-12-04 の方針で差し替えが必要）
 ```text
@@ -40,6 +40,10 @@ Original chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sp
   - 案2：淡いピンクの髪のツーサイドアップ＋紺のリボン、赤い丸眼鏡、緑の目
   - 案3：水色〜銀の髪、片側の三つ編み＋星のヘアピン、眼鏡なし、すみれ色の目
 - 結果：3案とも光の点のある目になった。頭身は約 3 で、指定の 2.5 より少し高い。案3はブレザーがほぼ黒になった（紺の指定とずれた）
+
+## 2人の試作
+- 2人の試作（2026-12-06 13時台）：Moda のキャンバス「委員長と相方 2人の試作 2026-12-06」 https://moda.app/canvas/8efa0dfa-73f2-4266-b55c-4f2e59e17744 （非公開。1回の生成で2人を1枚に描き、画風をそろえた）
+  - 結果：2人の画風（顔の形・目の大きさ・線・塗り）はそろった。委員長の髪が肩より長くなった、三つ編みの先にも星が付いた、リボンタイがスカーフ結びになった、白い短いジャケットとセーラー服の区別がつかない。相方のジト目は弱め（まぶたの下がり方が小さい）、ジャケットの丈が腰まであり短くない、結び目は向かって左（本人の右）に付いた。頭身は 2.5 より少し高い
 
 ## これまでの版
 - SD・美少女ゲーム風（参考画像の前）：Hugging Face Z-Image-Turbo、seed 943333。Canva media MAHcrgh-LEg
