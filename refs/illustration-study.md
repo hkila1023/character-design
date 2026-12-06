@@ -208,3 +208,11 @@
 - 白フチの太さの数値は見つからなかった（LINE の決まりにあるのは絵と枠の間の余白 約 10 [px] で、白フチの値ではない）。CLIP STUDIO「選択範囲でフチ取り」の作例画像を見ると、白フチは幅 320 [px] の絵で目分量 4〜5 [px]（幅の約 1.5 [%]）と細い。既定の 14 [px]（幅約 650 [px] の絵で約 2 [%]）はやや太めで、仮の値のまま
 - 出典の追加：MediBang「About the thickness of the line drawing」 https://medibangpaint.com/en/use/2021/08/about-the-thickness-of-the-line-drawing ／ LINE Creators Market 制作ガイドライン https://creator.line.me/ja/guideline/sticker/
 - 生成画像に `sticker_outline.py` をかける確認は、2026-12-06 14時台に内蔵ブラウザのスクリーンショット経由で実施済み（JPEG のため少し劣化）。劣化のない透過 PNG での確認は未実施
+
+## まつ毛の描き方（2026-12-07 1:12 ユーザー指摘「気持ち悪い。ちゃんと学んで」を受けて）
+- 出典：Anime Outline「How to Draw Anime Eyelashes Step by Step」（https://www.animeoutline.com/how-to-draw-anime-eyelashes-step-by-step）
+- まつ毛はまぶたの線（太い塊）から**生えている**ように描く。まぶたと離れた線・まぶたと平行な線にしない（1:00 版の失敗：細い線を目尻の外に浮かせたため、触角のように見えた）
+- 1本ずつ**根元が太く先が尖る**三角形にし、まっすぐにせず**曲げる**（直線は代表的な失敗）。色はまぶたの塊と同じ
+- 目の外へ**放射状に**広げる：目尻の上（大きい）→ 目尻の端（やや短く外向き）。目頭側と下まぶたは小さく
+- 下まつ毛は上より明らかに細く短く（太いと目の下のくまに見える）
+- 実装：`scripts/touchup.py` の `wedge`（base・ctrl・tip の2次ベジェ、根元の半幅 hw）。根元はまぶたの塊に 3〜5 [px] 重ねる

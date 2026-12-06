@@ -95,7 +95,20 @@ def main():
             d.polygon(pts, fill=hexrgb(o['color']) + (255,))
             if o.get('outline', 0):
                 ring = pts[1:] + [pts[0]] if o.get('open_top') else pts + [pts[0]]
-                d.line(ring, fill=hexrgb(LINE) + (255,), width=int(o['outline'] * SS), joint='curve')
+                d.line(ring, fill=hexrgb(o.get('line_color', LINE)) + (255,), width=int(o['outline'] * SS), joint='curve')
+        elif k == 'wedge':
+            # まつ毛など：根元が太く先が尖る、曲がった三角形（2次ベジェの中心線 base→ctrl→tip、根元の半幅 hw）
+            (bx, by), (cx, cy), (tx, ty) = o['base'], o['ctrl'], o['tip']; hw = o['hw']
+            N = 24; L = []; R = []
+            for i in range(N + 1):
+                t = i / N
+                x = (1 - t) ** 2 * bx + 2 * (1 - t) * t * cx + t * t * tx
+                y = (1 - t) ** 2 * by + 2 * (1 - t) * t * cy + t * t * ty
+                dx = 2 * (1 - t) * (cx - bx) + 2 * t * (tx - cx); dy = 2 * (1 - t) * (cy - by) + 2 * t * (ty - cy)
+                n = (dx * dx + dy * dy) ** 0.5 or 1; nx, ny = -dy / n, dx / n
+                w = hw * (1 - t) ** o.get('power', 1.3)
+                L.append(((x + nx * w) * SS, (y + ny * w) * SS)); R.append(((x - nx * w) * SS, (y - ny * w) * SS))
+            d.polygon(L + R[::-1], fill=hexrgb(o.get('color', LINE)) + (255,))
         elif k == 'erase_poly':
             col = poly_ring_median(a, o['pts'])
             d.polygon([(x * SS, y * SS) for x, y in o['pts']], fill=col + (255,))
@@ -104,6 +117,8 @@ def main():
         layer = layer.resize(im.size, Image.LANCZOS)
         if o.get('soft'):
             al = layer.getchannel('A').filter(ImageFilter.GaussianBlur(o['soft']))
+            # 透明部分の黒が混ざって縁に暗い線が出ないよう、色は一色で埋めてから透明度だけぼかす
+            layer = Image.new('RGBA', im.size, hexrgb(o.get('color', LINE)) + (0,))
             layer.putalpha(al)
         im = Image.alpha_composite(im, layer)
     im.save(dst)
