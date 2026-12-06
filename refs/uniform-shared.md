@@ -1,44 +1,36 @@
-# 共通の制服（2026-12-06 13:59：委員長はジャケットなしのセーラー服、腕章なし、タイはスカーフ結びに変更。委員長と相方。2026-12-05 01:35 版、2026-12-06 12:57 に相方の服装を更新。未承認）
+# 共通の制服（2026-12-06 14:41 ユーザー承認。委員長と相方）
 
-ユーザー指示（2026-12-05 01:35）：
-- 白を基調にする
-- お互いに相手の髪の色をワンポイントとして制服に入れる（例：水色髪の委員長にピンクのリボンタイ）
+ユーザー指示：
+- 白を基調にし、お互いに相手の髪の色をワンポイントとして制服に入れる（2026-12-05 01:35）
+- 委員長はジャケット不要・セーラー服のまま・腕章不要・タイはスカーフ結び（2026-12-06 13:59）
+- 相方はスラックス（12:57）、シャツは黒に近い紺、セーラー襟とカーディガンは外す（13:20）
+- この案で承認（2026-12-06 14:41）
 
 調査：`refs/uniform-research.md`（記事の文章のみ。画像は見ていない）
 
-## 学校の制服（2人で同じ）
-- 上着：白 #FAFAF7 の短い丈のジャケット（ボレロ型）。大きなセーラー襟も白で、チャコールグレー #4A4A58 の細い線を2本
-- 胸：灰色 #8A8A99 の小さな星の校章（相手の色を目立たせるため、ほかの色は無彩色にする）
-- 中：白いブラウス
-- スカート：明るい灰色 #D8D8E0 のプリーツスカート、すそにチャコールグレーの線を1本
-- 靴：こげ茶のローファー #5B3A29
-- 影の色：薄いラベンダーグレー #E4E0EC（白い服が白い背景に溶けないよう、影と線で形を出す）
+## 2人に共通する要素（同じ学校に見せる部分）
+- 白 #FAFAF7 を基調にした上の服
+- 胸の小さな灰色 #8A8A99 の星の校章（相手の色を目立たせるため、ほかの色は無彩色にする）
+- 明るい灰色 #D8D8E0 の下の服（委員長はプリーツスカート、相方はスラックス）
+- こげ茶のローファー #5B3A29
+- 白い布の影：薄いラベンダーグレー #E4E0EC（白い服が白い背景に溶けないよう、影と線で形を出す）
+- 相手の髪の色のタイ（下の表）
 
-## 相方の服装（2026-12-06 12:57 ユーザー指示。上の共通の決まりより優先）
-- スラックス：明るい灰色 #D8D8E0（試作 B で決定）
-- シャツ：黒に近い紺 #1C2333（2026-12-06 13:20）
-- ネクタイ：委員長の髪の色（水色 #7FB2DE）。リボンタイではなく普通のネクタイ
-- 上着：白い短い丈のジャケット #FAFAF7
-- セーラー襟とクリーム色のカーディガンは外す（2026-12-06 13:20 ユーザー了承）
-- 英語の部品：`white-based school outfit: short cropped white jacket worn open, very dark navy collared shirt (#1C2333, almost black), sky-blue necktie (#7FB2DE), straight light gray slacks (#D8D8E0), dark brown loafers, soft lavender-gray cel shadows on the white fabric`
+## 委員長の服装
+- 白いセーラー服（ジャケットなし）。大きなセーラー襟も白で、チャコールグレー #4A4A58 の細い線を2本
+- タイ：ピンク #EE8FAA のスカーフ結び（相方の髪 #F4A9BE を白の上で見えるよう少し濃くした色）
+- スカート：明るい灰色のプリーツスカート、すそにチャコールグレーの線を1本
+- 黒のハイソックス #2A2A33。腕章・小物なし
+- 英語の部品：`white sailor school uniform with no jacket: white sailor blouse (#FAFAF7) with a large white sailor collar trimmed with two thin charcoal-gray stripes (#4A4A58), small gray star school emblem on the chest, pink scarf tied in a knot (#EE8FAA), light gray pleated skirt (#D8D8E0) with one charcoal stripe near the hem, black knee socks (#2A2A33), dark brown loafers (#5B3A29), no armband, soft lavender-gray cel shadows on the white fabric`
 
-## 相手の色のワンポイント（リボンタイ）
-| | 委員長（水色〜銀の髪） | 相方（ピンクの髪） |
-|---|---|---|
-| タイ | ピンクのリボンタイ #EE8FAA（相方の髪 #F4A9BE を白の上で見えるよう少し濃くした色） | 水色のネクタイ #7FB2DE（委員長の髪 #A9CBE6 を少し濃くした色） |
-
-## キャラごとの着こなし（前の版から引き継ぎ）
-| | 委員長 | 相方 |
-|---|---|---|
-| 着方 | ジャケットなし。白いセーラー服のまま。タイはスカーフ結び | 上の「相方の服装」に従う |
-| 小物 | なし（腕章は 2026-12-06 に不要） | 黒縁の眼鏡（丸ではない） |
-| 靴下 | 黒のハイソックス #2A2A33 | スラックスのため見えにくい（白） |
-
-## 英語の部品（固定アンカーの制服部分に入れる）
-- 共通：`white-based school uniform: short cropped white bolero jacket with a large white sailor collar trimmed with two thin charcoal-gray stripes, small gray star school emblem on the chest, white blouse, light gray pleated skirt with one charcoal stripe near the hem, dark brown loafers, soft lavender-gray cel shadows on the white fabric`
-- 委員長：`pink ribbon tie (#EE8FAA), jacket neatly buttoned, plain white armband on the left arm, black knee socks`
-- 相方：上の「相方の服装」の英語の部品を使う
+## 相方の服装
+- 上着：白い短い丈のジャケット #FAFAF7（前を開ける）。丈は台帳の決まりに従う
+- シャツ：黒に近い紺 #1C2333
+- ネクタイ：水色 #7FB2DE（委員長の髪 #A9CBE6 を少し濃くした色）。普通のネクタイ
+- スラックス：明るい灰色 #D8D8E0。靴下は見えにくい
+- 黒縁の眼鏡（丸ではない）
+- 英語の部品：`white-based school outfit: short cropped white jacket worn open, very dark navy collared shirt (#1C2333, almost black), sky-blue necktie (#7FB2DE), small gray star school emblem on the jacket, straight light gray slacks (#D8D8E0), dark brown loafers, soft lavender-gray cel shadows on the white fabric`
 
 ## 弱い点
-- 白い服は白い背景・白い縁取り（ステッカーの白い輪郭）と溶けやすい。影の色と線で形を出すが、絵で確かめていない
-- 委員長の黒いハイソックスは全体の中で唯一の濃い色になる。白基調の印象を優先するなら白か灰色に変える案もある
+- 委員長がジャケットなしになったため、2人の共通点は上の6つだけ。「同じ学校」と見えるかは弱め（2026-12-06 13:59 に報告済み）
+- 白い服は白い背景・白フチと溶けやすい。2人の試作では、服の縁に外周線があるため溶けなかった（2026-12-06 14時台に確認）
