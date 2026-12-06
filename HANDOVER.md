@@ -30,3 +30,4 @@
 - ほくろの大きさはユーザー OK。まつ毛（細い線を浮かせた形）は NG → まぶたから生える先細りの三角に描き直し（学習は refs/illustration-study.md「まつ毛の描き方」、touchup.py に wedge を追加、soft の縁の黒ずみも修正）
 - といのシャツを裾が外に出た形に描き直し（refs/touchup-ops-2026-12-07b.json）。ユーザーの確認待ち
 - 新キャラは今日（12-07）のバズのワケには使わない。trendnote 側は CHARA_CAST 未設定のままで、今までのキャラで動く（確認済み）
+- 2:10 といのシャツは元の裾の形のまま下へ（scripts/hem_shift.py）、まつ毛は目尻の端へ（refs/touchup-ops-2026-12-07c.json）。指示文を 2026-12-07 版に更新（refs/prompt-*-2026-12-07.txt）。いずれもユーザーの確認待ち

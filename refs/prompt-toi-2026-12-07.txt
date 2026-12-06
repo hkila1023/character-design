@@ -1,0 +1,64 @@
+Draw an original character design illustration of one chibi SD anime girl, Toi (partner, female with a slightly androgynous look), standing alone, full body, on a plain background. Clean digital anime illustration with crisp lines, flat clean color areas and soft gradients, in the style of a Japanese bishoujo-game SD sprite. The image contains only the girl and the plain background, with no lettering.
+
+POSE
+- The whole figure from the top of the hair to the soles of the shoes, centered, with clear empty background around her.
+- The same viewing angle as her figure in the reference image: an almost-front view, with her body and face turned only slightly toward the viewer's left. Do not turn her further and do not make her fully frontal.
+- She stands straight and relaxed with feet slightly apart, arms hanging relaxed at her sides and held slightly away from the body so a little background shows between each arm and the torso, hands open and relaxed.
+
+REFERENCE IMAGE
+- The attached reference image is the approved first draft of this character pair and is the target look; copy it as closely as possible and change only what the text below asks for. Match its art style closely: its line thickness and dark reddish-brown line color, its bold outer contour, the way it draws the eyes, hair locks and shine, its soft cel shading, and its clean, cool color tone (pinkish white skin, pure white fabric). Take every color from the reference image first; the color codes below only describe the same colors, and the whole image must never look yellowish or creamy.
+- Draw only the girl on the right with pink hair and glasses from the reference (Toi), alone. Keep her face, hair, outfit and pose the same as in the reference. Where the text below differs from the reference, follow the text: especially the exactly 2-heads-tall proportions and the details listed below.
+
+PROPORTIONS
+- Exactly 2 heads tall: the head including the hair, from the top of the hair to the chin, is as tall as the whole body from the chin to the soles of the shoes (a 1:1 ratio). The chin sits exactly at half of the figure's total height. The body below the chin is compact and stubby, no taller than the head.
+- The head is clearly wider than the shoulders. Very short neck. Small slim torso; very short stubby legs. Short chubby arms ending at the upper thigh. Small hands with short simple fingers. Tiny feet.
+
+FACE
+- Big round soft face with a small rounded chin. Pale, slightly pinkish fair skin (#FDE3DA), cool and clean, with soft pink skin shadows (#F7BBC5) under the bangs, under the chin and on the neck; the skin stays pinkish white, never cream or yellow.
+- Very large vertically long eyes, each about as tall as one fifth of the head, set low on the face with the eye centers a little below the middle of the head and wide apart, with about one eye-width between them.
+- Irises with a vertical gradient from a darker top to a lighter bottom, a dark round pupil, and a thin darker ring around the iris. Each eye has the same two bright pure-white highlights: one big oval highlight at the upper left of the iris and one small round highlight at the lower right, the same size and position in both eyes, only simple round and oval highlights.
+- Thick upper eyelid line, thin short soft eyebrows placed high above the eyes, a tiny dot-like nose, a small simple mouth.
+
+HAIR RENDERING
+- Voluminous hair split into large pointed locks, each lock shaded with a darker tone under the bangs and on the lower right, a color gradient toward the tips, and a few soft pale oval shine spots on the upper left of the head.
+
+TOI
+- Hair color: soft pastel pink (#F4A9BE) fading to rose (#D9667F) at the tips, with soft deeper pink shadows (#E89AAE); the pink stays a clean, cool pastel pink.
+- Hair shape: exactly the same hairstyle as hers in the reference image, with the same length, the same number and shape of locks and the same layering; do not lengthen, shorten or restyle it. It is a layered wolf cut: a shaggy, rounded crown of choppy layers with volume, stepping down into longer, thinner, wispy tails at the sides and the nape. The longest tails end at the upper chest, at armpit height, well above the elbows; never waist length. Jagged, tapered, separated ends that flick outward. Airy uneven spiky bangs falling to the top of the glasses frame, partly covering the eyebrows, with the eyes fully visible. All hair loose and untied.
+- Eyebrows: thin, rose (#C9637A), partly hidden by the bangs.
+- Glasses: full-rim black glasses (#1E1E24): each lens is surrounded on all four sides by a closed black rectangular rim with slightly rounded corners, the top edge of the rim drawn as a solid black bar as thick as the bottom edge, with no white reflection line along it or across the top of the lens, each lens a little wider than the eye. One plain straight bridge joins the two rims. Thin temple arms leave the outer top corner of each rim and disappear straight into the hair right away; the area beside each lens is clean, only hair and skin. The lenses are see-through glass drawn with no shine marks, so the eyes behind them look exactly like eyes without glasses, with their bright white highlights.
+- Eyes: very large vertically long eyes with a flat, slightly lowered upper eyelid covering the top third of the iris (big calm half-lidded jito-me). Sky-blue irises (#A9CBE6) shading from deeper blue (#5E8FC0) at the top to light blue at the bottom, dark navy pupils. Each of her eyes has two bright pure-white highlights, drawn on the iris itself: one big oval highlight at the upper left of the iris and one small round highlight at the lower right, large and clearly visible.
+- Eyelashes (drawn as part of the eyelid, not as separate lines): the thick upper eyelid line continues at its outer end into two short, bold, pointed upper lashes. Each lash grows directly out of the end of the upper lid line, in the same dark reddish color as the lid, wide at its root where it merges with the lid and tapering to a sharp point, curving gently upward and pointing outward away from the nose. The first lash sits on the top edge of the lid's outer end and the second, slightly shorter, at the very outer tip of the lid; both stay at the height of the lid line, as long as about one sixth of the eye's width. No lashes float above the eyelid, no thin hair-like lines, no lashes on the inner half of the eye. Below the outer corner of each lower lid, two tiny short thin strokes, much thinner and shorter than the upper lashes.
+- Cheeks: only a faint smooth blush (#F8C6C6).
+- Expression: small neutral closed mouth, calm and slightly sleepy look.
+- Outfit:
+  - Short cropped white jacket (#F9F9FC) with small lapels, worn open, its hem ending a little above the waist so the loose, untucked navy shirt shows below it. Long jacket sleeves reaching the wrists, with the navy shirt cuffs showing slightly at the wrists.
+  - Small gray star school emblem (#9A9AA8) on the left chest of the jacket (the viewer's right).
+  - Very dark navy collared shirt (#1C2333, almost black), buttoned up to the collar, worn untucked. The shirt keeps exactly the same hem shape as in the reference image: straight sides and a front hem that comes down to two points with a small notch at the center front. Only its length changes: the whole shirt is longer and hangs loose outside the slacks, its hem points ending a little below the hips, well below the jacket hem, covering the waistband of the slacks completely; the light gray slacks appear only below the shirt hem, with a soft shadow just under the hem.
+  - Sky-blue necktie (#7FB2DE) with a neat small knot at the collar, the tip ending at the waist.
+  - Straight light gray slacks (#D8D8E0) reaching the shoes.
+  - Dark brown loafers (#5B3A29).
+
+LINEART
+- Bold, clearly visible ink lines in warm dark reddish-brown (#6B3A2E), drawn like a brush pen with strong thick-and-thin variation, in three weights:
+  - the outer contour around the whole silhouette is bold and heavy everywhere, the heaviest line in the image, about twice as thick as the part outlines;
+  - medium lines for the outline of each part (face contour, bangs and each hair lock, ears, jacket, shirt collar and shirt hem, sleeves, necktie, slacks, hands and shoes) and for the thick upper eyelids;
+  - fine lines for hair strands, fabric wrinkles, pleats, lower eyelids, eyebrows, nose and mouth.
+- Each line clearly changes thickness along its length: it swells to its widest on the shadow side (lower right), where one form overlaps another and where lines meet, and narrows on the lit side (upper left), where the outer contour is still bold. Hair tips and wrinkle lines taper to sharp points at both ends. The glasses frame and the star emblem keep an even width.
+
+COLORING
+- Soft light from the upper left; shadows on the lower right side of each form.
+- Anime cel shading with one or two shadow tones softly blended with gentle airbrush gradients, shadows tinted lavender-purple, soft lavender-gray cel shadows (#E4E0EC) on the white fabric, clean matte colors and simple large shapes.
+
+BACKGROUND
+- Plain flat light gray (#E6E6EA) filling the whole image; the bold outer contour is the final edge of the character.
+
+KEY POINTS TO GET EXACTLY RIGHT
+1. Match the reference image's line thickness, bold outer contour and clean, cool colors; strong thick-and-thin line variation.
+2. Exactly 2 heads tall: head (top of hair to chin) and body (chin to soles) the same height.
+3. The same slight turn toward the viewer's left as in the reference image, not more.
+4. The same layered wolf cut as in the reference, unchanged, with the longest tails ending at armpit height.
+5. Full-rim glasses: a closed rim on all four sides of each lens, a bridge, and temple arms going straight into the hair; see-through lenses with no shine marks.
+6. Each eye with one big oval and one small round pure-white highlight on the iris; two short bold pointed upper lashes growing out of the outer end of the upper eyelid line at the lid's height, and two tiny thin lower lashes.
+7. The navy shirt with the same pointed two-tip hem as in the reference, only longer and worn untucked: the hem hangs loose over the top of the slacks and hides the waistband.
+8. The glasses' top rim is a solid black bar with no white line on it.
