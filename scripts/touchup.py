@@ -7,14 +7,17 @@ ops.json は操作の配列。座標は元の画像の px。色は "#RRGGBB"（�
   {"op":"erase_circle","c":[x,y],"r":6}                 周り（半径 r+3〜r+6 の輪）の色の中央値で塗りつぶす（ほくろ・余計な点を消す）
   {"op":"dot","c":[x,y],"r":3,"color":"#6B3A2E"}       丸い点（ほくろ）
   {"op":"stroke","pts":[[x,y],...],"w":4,"taper":true} 線。taper=true で両端を細くする（まつ毛・髪の線）
-  {"op":"fill","pts":[[x,y],...],"color":"#1C2333","outline":3}  多角形を塗り、外周を線画の色で縁取る（シャツの裾など）
+  {"op":"fill","pts":[[x,y],...],"color":"#1C2333","outline":3}  多角形を塗り、外周を線画の色で縁取る（シャツの裾など）。"open_top":true で最初の辺（pts[0]→pts[1]）は縁取らない
   {"op":"erase_poly","pts":[[x,y],...]}                 多角形の中を周りの色の中央値で塗る（反射の線など細い線を消す）
+  {"op":"inpaint","circles":[[x,y,r],...],"polys":[[[x,y],...],...],"lines":[[[x,y],...,w],...]}
+        指定した範囲を周りの絵から埋める（OpenCV の inpaint。肌のグラデーションの上の点や線を、輪の跡を残さず消す）
+  どの描画にも "soft":px を付けると、描いた部分のふちを px だけぼかしてなじませる
 描画は 4 倍の大きさで描いてから縮めて、線のふちをなめらかにする。
 """
 import json
 import sys
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 LINE = '#6B3A2E'
 SS = 4
@@ -54,6 +57,22 @@ def main():
         layer = Image.new('RGBA', (im.width * SS, im.height * SS), (0, 0, 0, 0))
         d = ImageDraw.Draw(layer)
         k = o['op']
+        if k == 'inpaint':
+            import cv2
+            m = Image.new('L', im.size, 0); md = ImageDraw.Draw(m)
+            for x, y, r in o.get('circles', []):
+                md.ellipse([x - r, y - r, x + r, y + r], fill=255)
+            for poly in o.get('polys', []):
+                md.polygon([tuple(p) for p in poly], fill=255)
+            for ln in o.get('lines', []):
+                *pts, w = ln
+                md.line([tuple(p) for p in pts], fill=255, width=int(w))
+            rgb = cv2.cvtColor(np.asarray(im.convert('RGB')), cv2.COLOR_RGB2BGR)
+            out = cv2.inpaint(rgb, np.asarray(m), o.get('radius', 5), cv2.INPAINT_TELEA)
+            alpha = im.getchannel('A')
+            im = Image.fromarray(cv2.cvtColor(out, cv2.COLOR_BGR2RGB)).convert('RGBA')
+            im.putalpha(alpha)
+            continue
         if k == 'erase_circle':
             (cx, cy), r = o['c'], o['r']
             col = ring_median(a, cx, cy, r + 3, r + 6)
@@ -75,13 +94,17 @@ def main():
             pts = [(x * SS, y * SS) for x, y in o['pts']]
             d.polygon(pts, fill=hexrgb(o['color']) + (255,))
             if o.get('outline', 0):
-                d.line(pts + [pts[0]], fill=hexrgb(LINE) + (255,), width=int(o['outline'] * SS), joint='curve')
+                ring = pts[1:] + [pts[0]] if o.get('open_top') else pts + [pts[0]]
+                d.line(ring, fill=hexrgb(LINE) + (255,), width=int(o['outline'] * SS), joint='curve')
         elif k == 'erase_poly':
             col = poly_ring_median(a, o['pts'])
             d.polygon([(x * SS, y * SS) for x, y in o['pts']], fill=col + (255,))
         else:
             raise SystemExit('unknown op ' + k)
         layer = layer.resize(im.size, Image.LANCZOS)
+        if o.get('soft'):
+            al = layer.getchannel('A').filter(ImageFilter.GaussianBlur(o['soft']))
+            layer.putalpha(al)
         im = Image.alpha_composite(im, layer)
     im.save(dst)
     print('saved', dst, len(ops), 'ops')

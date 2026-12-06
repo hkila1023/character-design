@@ -78,3 +78,4 @@ Original chibi SD anime girl, exactly 2 heads tall (the head, including the hair
   - 結果：ウルフの段は出た（頭頂は頬の高さまでの短い段、毛先は胸の高さ）。画像全体が描き直され、やや柔らかく（線の太さ -0.19 [px]、白い布の影が少し暗い）、枠の位置もずれた。眼鏡の上の縁が細く白い反射の線が出た（nano-banana-pro と同じ傾向）
 - 2026-12-07 0:46 ユーザー「といの髪型は元に戻して」→ 髪型は試作1のまま（0:09 の「上の段を短くしてウルフに」は取り消し）。土台は修正1の控え a428c269（しるべは修正1、といは試作1のまま）
 - 2026-12-07 0:53 ユーザー：まつ毛（上2本・下2本）とシャツを出す件は後処理で描き足す → `scripts/touchup.py`（stroke・fill）。眼鏡の余計な線も erase_poly で消す
+- 2026-12-07 1:00 後処理（ユーザー添付の書き出し画像 3782×2400 [px]、土台＝修正1の控え）：touchup（ほくろを inpaint で消し半径 5 [px] で描き直し、といの眼鏡の上の縁を描き足して反射の線を覆う、上まつ毛2本ずつ、シャツの裾を外に出す。座標は `refs/touchup-ops-2026-12-07.json`）→ 1人ずつ切り出し → squash_body（しるべ 2.32→2.00、とい 2.30→2.00）→ flat_bg_to_alpha → sticker_outline --inset 2 --scale 2。出力は /mnt/project-files/character-design/（shirube・toi の 2head と transparent、postprocess-compare-2026-12-07.png）
