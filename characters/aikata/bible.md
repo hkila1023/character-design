@@ -15,18 +15,20 @@
   - 中性寄りの解釈（Claude）：まつ毛を細く短くし、頬の斜線をなくし、目を縦長から少し横長に寄せる。
 - 髪型：肩くらいの長さのウルフカット＋小さな結び目を1つ（2026-12-06 12:35）。性別：女性（同）。服装は試作で決める（同）
 - 服装：スラックス（試作 B）＋シャツ（色は未決定）＋ネクタイ（委員長の髪の色）＋白い短いジャケット（2026-12-06 12:57）。詳細は `refs/uniform-shared.md` の「相方の服装」
+- 2026-12-06 13:59 の修正：ジト目は2人の試作の程度でよい／上下に少しまつ毛を足す／瞳の光は両目に入れる／結び目（ハーフツイン）なし／髪は肩に付くくらい／瞳の色は委員長の髪の色（水色）／線は参考元のように外周を太く、強弱を付ける
 - シャツは黒に近い紺 #1C2333。眼鏡は黒縁にし、丸眼鏡はやめる。セーラー襟とカーディガンは外す（2026-12-06 13:20）
 
 ## 見た目（試作の案2から。制服は共通の制服に差し替え）
-- 髪：淡いピンク #F4A9BE、毛先はローズ #D9667F。肩くらいのウルフカット＋小さな結び目1つ（2026-12-06 にツーサイドアップから変更）
+- 髪：淡いピンク #F4A9BE、毛先はローズ #D9667F。肩に付くくらいのウルフカット。結び目はなし（2026-12-06 13:59）
 - 眼鏡：黒縁 #1E1E24、丸ではない少し角ばった形（2026-12-06 13:20 に赤い丸縁から変更）
-- 目：緑 #3FA58E
+- 目：水色 #A9CBE6（委員長の髪の色。2026-12-06 13:59 に緑から変更）
 - 色の値は試作の見た目から Claude が仮に決めたもの（ユーザー未確認）
 
-## 固定アンカー（未生成）
+## 固定アンカー（2026-12-06 13:59 の修正を反映。未生成）
 ```text
-Original chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sprite style. Partner character: soft pastel pink hair (#F4A9BE) fading to rose (#D9667F) at the tips, shoulder-length layered wolf cut with choppy pointed ends and one small short tied tuft on the side, airy uneven bangs, hair built from large simple pointed locks, female, black-framed glasses with slightly squared, non-round lenses (#1E1E24), large wide-open eyes with a flat, half-lowered upper eyelid covering the top third of the iris (big deadpan jito-me, calm half-lidded look) as the default face, eyes slightly wider than tall, teal-green irises (#3FA58E) with vertical gradient from dark top to bright bottom, one big white catchlight in each eye and no star-shaped or sparkle highlights, thin short upper lash line, no blush hatch lines, slightly androgynous look, small hands, tiny feet. white-based school outfit: short cropped white jacket (#FAFAF7) worn open, very dark navy collared shirt (#1C2333, almost black), sky-blue necktie (#7FB2DE), small gray star school emblem on the jacket, straight light gray slacks (#D8D8E0), dark brown loafers (#5B3A29), soft lavender-gray cel shadows (#E4E0EC) on the white fabric.
+Original chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sprite style, drawn exactly like the reference SD sprite style (refs/sd-style.md). Partner character, female, slightly androgynous look: soft pastel pink hair (#F4A9BE) fading to rose (#D9667F) at the tips, short layered wolf cut whose ends just touch the shoulders and are not longer, choppy pointed ends, no tied tufts, no pigtails, airy uneven bangs, hair built from large simple pointed locks, black-framed glasses with slightly squared non-round lenses (#1E1E24), large wide-open eyes with a flat, slightly lowered upper eyelid (big calm half-lidded jito-me), eyes slightly wider than tall, sky-blue irises (#A9CBE6) with vertical gradient from deeper blue (#5E8FC0) at the top to light blue at the bottom, one big white catchlight in BOTH eyes and no star-shaped or sparkle highlights, a few short upper lashes and a few small lower lashes, [BLUSH]. White-based school outfit: short cropped white jacket (#FAFAF7) worn open, ending at the waist, very dark navy collared shirt (#1C2333, almost black), sky-blue necktie (#7FB2DE), small gray star school emblem on the jacket, straight light gray slacks (#D8D8E0), dark brown loafers (#5B3A29). Lineart: thick outer contour line around the silhouette, thinner inner lines, clear line-weight variation (thicker in shadows and at overlaps, tapering at the ends), warm reddish-brown line color, soft lavender-gray cel shadows (#E4E0EC) on the white fabric, thick white sticker outline outside the contour, small hands, tiny feet.
 ```
+- [BLUSH]：頬の斜線を入れるか未決定（参考元にはある。中性寄りの解釈で外していた）
 
 ## 試作
 - 2人の試作（2026-12-06 13時台）：Moda のキャンバス「委員長と相方 2人の試作 2026-12-06」 https://moda.app/canvas/8efa0dfa-73f2-4266-b55c-4f2e59e17744 （非公開。1回の生成で2人を1枚に描き、画風をそろえた）

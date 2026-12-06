@@ -12,7 +12,7 @@
 - 目：とても大きく縦長。丸い顔の低めの位置にあり、左右の間隔が広い。瞳は上が濃く下が明るい縦のグラデーション。大きな白い光（1つ）＋小さな光。上まぶたの線が太い
 - 頬：薄い赤みに、斜めの短い線（ハッチング）を数本
 - 鼻・口：鼻はほぼ描かない。口は小さく単純
-- 線：細い。色は黒ではなく、こげ茶・赤みの茶色など。強弱がある
+- 線：色は黒ではなく、こげ茶・赤みの茶色など。外周（シルエットの縁）の線は太め、内側の線は細め。強弱がはっきりある（2026-12-06 ユーザー指摘で修正。以前は「細い」と書いていた）
 - 外周：キャラ全体を太い白の縁取り（ステッカーのような白フチ）で囲む
 - 塗り：平らな下塗り＋影 1〜2 段のアニメ塗り＋やわらかいグラデーション。影は紫やピンク寄りの色。服のしわは少ない
 - 手：小さいが指は描かれることが多い。口元や胸元に手を寄せるポーズが多い
@@ -21,7 +21,7 @@
 
 ## 指示文の部品（英語。Claude の要約）
 ```text
-chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sprite style, full body standing, voluminous hair split into large flowing pointed locks wider than the body, hair color gradient toward the tips, scattered soft pale oval highlight spots on the hair, very large vertically long eyes placed low on a round face, irises with vertical gradient from dark top to bright bottom, one big white catchlight and one small sparkle, thick upper lash line, light blush with small diagonal hatch lines, tiny nose, small simple mouth, small hands, tiny feet, thin reddish-brown lineart with natural line-weight variation, flat base colors with one or two soft cel shadows tinted purple-pink and a few gentle gradients, thick white sticker outline around the whole character
+chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sprite style, full body standing, voluminous hair split into large flowing pointed locks wider than the body, hair color gradient toward the tips, scattered soft pale oval highlight spots on the hair, very large vertically long eyes placed low on a round face, irises with vertical gradient from dark top to bright bottom, one big white catchlight and one small sparkle, thick upper lash line, light blush with small diagonal hatch lines, tiny nose, small simple mouth, small hands, tiny feet, thick outer contour line and thinner inner lines in warm reddish-brown, clear line-weight variation, flat base colors with one or two soft cel shadows tinted purple-pink and a few gentle gradients, thick white sticker outline around the whole character
 ```
 - 7-3（AI感を抜く指定）と組み合わせるときは、「no rim light, no bloom, no metallic shine」を足す。参考画像は髪のつやも目の光もあるので、「つやを無くす」ではなく「大きく単純な形にする」
 

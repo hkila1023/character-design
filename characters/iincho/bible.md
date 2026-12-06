@@ -21,10 +21,12 @@
 - 性格：まじめだが、褒められると照れる
 - 声の候補：VOICEVOX 雨晴はう（やわらかく丁寧）
 
-## 固定アンカー（案3。2026-12-05 作成、2026-12-06 制服を反映。未生成）
-Original chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sprite style. Class representative: shoulder-length pale sky-blue hair (#A9CBE6) fading to silver (#D8DEE6) at the tips, one braid on her right side with a small yellow star-shaped hairpin (#F2C744), neat bangs, hair built from large flowing pointed locks, no glasses, very large vertically long eyes placed low on the round face, violet irises (#6E5FB8) with vertical gradient from dark top to bright bottom, one big white catchlight in each eye and no star-shaped or sparkle highlights, thick upper lash line, light blush with small diagonal hatch lines on the cheeks, white-based school uniform: short cropped white jacket (#FAFAF7) neatly buttoned with a large white sailor collar trimmed with two thin charcoal-gray stripes (#4A4A58), small gray star school emblem on the chest, pink ribbon tie (#EE8FAA), light gray pleated skirt (#D8D8E0) with one charcoal stripe near the hem, plain white armband on the left arm, black knee socks (#2A2A33), dark brown loafers (#5B3A29), soft lavender-gray cel shadows (#E4E0EC) on the white fabric, small hands, tiny feet.
+## 固定アンカー（案3。2026-12-06 13:59 の修正を反映。未生成）
+```text
+Original chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sprite style, drawn exactly like the reference SD sprite style (refs/sd-style.md). Class representative: long pale sky-blue hair (#A9CBE6) reaching her waist, fading to silver (#D8DEE6) at the tips, one braid on [BRAID SIDE] ending with a small yellow star-shaped hair tie (#F2C744) at the braid tip, no other hair accessories, neat bangs, hair built from large flowing pointed locks, no glasses, a small tear mole under the eye on the braid side, very large vertically long eyes placed low on the round face, pink irises (#F4A9BE) with vertical gradient from deep rose (#D9667F) at the top to light pink at the bottom, one big white catchlight in each eye and no star-shaped or sparkle highlights, thick upper lash line, light blush with small diagonal hatch lines on the cheeks. White sailor school uniform with no jacket: white sailor blouse (#FAFAF7) with a large white sailor collar trimmed with two thin charcoal-gray stripes (#4A4A58), small gray star school emblem on the chest, pink scarf tied in a knot (#EE8FAA), light gray pleated skirt (#D8D8E0) with one charcoal stripe near the hem, black knee socks (#2A2A33), dark brown loafers (#5B3A29), no armband. Lineart: thick outer contour line around the silhouette, thinner inner lines, clear line-weight variation (thicker in shadows and at overlaps, tapering at the ends), warm reddish-brown line color, soft lavender-gray cel shadows (#E4E0EC) on the white fabric, thick white sticker outline outside the contour, small hands, tiny feet.
+```
 - 色の値は試作の見た目から Claude が仮に決めたもの（ユーザー未確認）
-- 制服は `refs/uniform-shared.md`（白基調、ピンクのリボンタイ）を 2026-12-06 に反映
+- [BRAID SIDE]：三つ編みの側は未決定（試作3では本人の右＝向かって左、2人の試作では本人の左＝向かって右。涙ボクロも同じ側）
 
 ## 旧・黒髪案の指示文（使わない。refs/sd-style.md ＋ 7-3 を反映。※黒髪・眼鏡の部分は 2026-12-04 の方針で差し替えが必要）
 ```text
