@@ -93,6 +93,58 @@
 - 委員長の「上まつ毛太め」と「頬の斜線」は参考元どおりで、矛盾はない
 - 参考元の再現として、外周は太く内側は細く、塗りはギャルゲ塗り（ぼかした影）に寄せる
 
+## 11. 追加の調査（2026-12-06 15時台。色・光と影・シルエット・表情・口パク・生成 AI の指示文）
+ユーザー指示（2026-12-06 14:57）：イラスト、描き方、効果、仕組み、ポイントをさらに学ぶ。
+
+### 11-1. 配色
+- 色の三要素：色相・明度・彩度。明度の段で配色を組むと置き方が楽（最も暗い色＝線画、最も明るい色＝光）。明るい所・暗い所は彩度を下げ、中間の明るさを最も鮮やかにする（CLIP STUDIO「配色講座」）
+- 明るくするときは色相を暖かい側（黄寄り）へ、暗くするときは冷たい側へずらす（同）。→ 影をラベンダー（冷たい色）、光の側を暖かくするのは理にかなう
+- 色の使用量を同じにしない。メインを決め、強い色は静かな色の中に1つだけ入れる（同）
+- キャラの配色はメイン3色程度まで、服は3〜4色、アクセントはメインと対比の強い色（CLIP STUDIO「キャラクターデザイン基礎知識」）
+- 2人への当てはめ：白・灰の無彩色を土台に、相手の髪の色のタイだけを強い色にする今の制服は、この原則に合う。委員長の黄色の星（#F2C744）は2つ目の強い色になる（→ 矛盾点の一覧）
+
+### 11-2. 光と影
+- 光源を1つ決め（講座では左上）、明部・暗部・明暗の境目、落ち影、ハイライト（光が直角に当たる点）を描き分ける（CLIP STUDIO「光源の位置を意識した陰影」）
+- 光は「直接光」と「反射光」の2種類。反射光は影の側に入れ、直接光より必ず暗くする。反射光がないと平面的に見える（CLIP STUDIO「2種類の光」）
+- 顔では、髪が額に落とす影、上まぶたの影、口の中の影で立体感が出る（同「光源の位置」）
+- 2人への当てはめ：`sticker_outline.py` の外周線は光が左上（`--light 135`）の前提で、影の側（右下）を太くする。塗りの光の向きも左上に固定しないと、線と塗りの向きが食い違う
+
+### 11-3. シルエット（形の読みやすさ）
+- 黒一色に塗りつぶしても誰か分かるかで確かめる。体・髪・服が見分けられ、形が1つの塊に溶けないこと。単純な形を使い、部位の大きさに差を付ける（Walt Disney Family Museum の教材「Silhouette」）
+- 体の前で行う動作はシルエットで消えやすい。性格はポーズを誇張して出す。斜め（3/4）の向きは正面より体の左右の違いが見える（同）
+- 輪郭はまず全体（背の高さ・体型）を決め、小物を足し引きして調整する（CLIP STUDIO「キャラクターデザイン基礎知識」）
+- 2人への当てはめ：同じ頭身・同じ白基調なので、シルエットの差は髪の形（委員長＝腰までの長髪＋片側の三つ編み、相方＝肩までのウルフカット）と下の服（スカート／スラックス）、眼鏡が担う。黒塗りの確認を品質チェックに入れる
+
+### 11-4. 表情の差分
+- 表情はポーズと服を変えず、目・眉・口で作る。動画では「通常・笑顔・困り・怒り」の基本セットがよく使われる（ココナラの SD 制作者の記事）
+- 同じ笑顔でも性格で変える（明るい子は目まで大きく笑い、落ち着いた子は口角を少し上げるだけ）。ハイライトの大きさ・数・明るさで元気さや疲れが変わるので、表情ごとに描き分ける（同）
+- 差分が要るなら、描く前に決めておくと目・眉・口を変えやすい形で描ける（同）
+- 2人への当てはめ：相方は「通常＝ジト目」で、笑顔も控えめにするのが性格に合う。委員長は照れ（褒められると照れる設定）を差分に入れる
+
+### 11-5. 口パク・まばたき
+- YMM4：口は「開き」と「閉じ」の2枚で動き、3枚にすると滑らかになる。まばたきも2枚が基本で3枚で滑らか。まばたきの例は開始 1 [秒]、間隔 3 [秒]（VIP 実況「YMM4 の口パク」）。口パクは音声の大きさで開閉すると読み取れるが、記事に明記はない（弱い点）
+- 母音で口の形を変える方式では「あ・い・う・え・お・ん（閉じ）」の最低6枚。口は音より 1〜2 [フレーム] 早く動かし、開くより閉じるを遅くすると自然（Crystal Method「リップシンクのやり方」。アニメ制作会社のブログで、公式資料ではない）
+- 2人への当てはめ：まず YMM4 の形（閉じ・半開き・開きの3枚、目は開き・半目・閉じの3枚）で作るのが費用と効果の釣り合いがよい。母音6枚は必要になってから
+
+### 11-6. 生成 AI（Moda の nano-banana 系＝Google の Gemini の画像モデル）への指示文
+- 公式の型：`[主題]+[動作]+[場所]+[構図]+[画風]`。単語の羅列ではなく文で書く。参照画像を使うときは「[参照画像]+[画像どうしの関係の指示]+[新しい場面]」で、画像ごとに役割（形として、画風として）を書く。参照画像は最大 14 枚（Google Cloud「Nano Banana の究極のプロンプトガイド」）
+- 「〜なし」ではなく、欲しいものを肯定の形で書く（例：「車なし」ではなく「誰もいない通り」）（同）
+- 部分だけを直すときは、変えずに残す部分をはっきり書く（同）。→ 口パク・まばたきの差分作り（7-2）に使う
+- 2人への当てはめ：今の固定アンカーは「no glasses」「no other hair accessories」「no pigtails」「no white sticker outline」など否定の形が多い。公式の勧めとは逆なので、肯定の形に書き換える余地がある（→ 矛盾点の一覧）
+
+### 11-7. 出典（追加）
+- CLIP STUDIO「絵の印象を操る！イラストのための配色講座」 https://www.clipstudio.net/oekaki/archives/158632
+- CLIP STUDIO「物語を動かす〜キャラクターデザイン基礎知識〜」 https://www.clipstudio.net/oekaki/archives/152627
+- CLIP STUDIO「光源の位置を意識した陰影のつけ方講座」 https://www.clipstudio.net/oekaki/archives/149908
+- CLIP STUDIO「立体感を表現する際に必要な2種類の光」 https://www.clipstudio.net/oekaki/archives/151107
+- Walt Disney Family Museum「Silhouette」（教材 PDF） https://www.waltdisney.org/sites/default/files/2020-05/T%26T_Silhouette-final2.pdf
+- ココナラ「表情差分って必要？SDイラストで作れる表情と活用例」 https://coconala.com/blogs/2089825/787832
+- VIP 実況「YMM4 の口パク・瞬き・字幕設定」 https://vip-jikkyo.net/ymm4-lip-sync-blink
+- VIP 実況「PSDToolKit2 の使い方」 https://vip-jikkyo.net/aviutl2-psdtoolkit2-guide
+- Crystal Method「リップシンクのやり方」 https://crystal-method.com/blog/lip-sync-how-to/
+- Google Cloud「Ultimate prompting guide for Nano Banana」 https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana
+- 弱い点：11-1〜11-5 は講座記事と制作者のブログの文章で、作例の画像は見ていない。配色の比率（例 70:25:5）を数値で示す公式の資料は見つからなかった
+
 ## 出典
 - MediBang「Technique to draw line art three dimensionally」 https://medibangpaint.com/en/use/2021/04/technique-to-draw-line-art-three-dimensionally
 - MediBang「How to draw a line drawing for people who are not good at the strength of line drawing」 https://medibangpaint.com/en/use/2022/07/how-to-draw-a-line-drawing-for-people-who-are-not-good-at-the-strength-of-line-drawing
@@ -117,8 +169,8 @@
 - Lovart「Line Weight」 https://www.lovart.ai/ja/blog/line-weight-how-bold-lines-vs-thin-lines-affect-the-ai-output
 
 ## 弱い点
-- 講座の文章だけを読み、作例の画像は見ていない
+- 講座の文章が中心。作例の画像は、MediBang の線の強弱と CLIP STUDIO のフチ取りの数枚だけを見た（2-2、下の白フチの項）
 - 線の太さの数値：MediBang「About the thickness of the line drawing」は 1200×1600 [px]・350 [dpi] の絵で比較し、ちびキャラは細い線 4 [px]／中間 8 [px]／太い線 12 [px]（太い線はグッズ・マスコット向き）とする。外周だけの値ではなく線画全体のブラシの太さで、ちびキャラの作例が同じ大きさの絵かは明記されていない（弱い点）。絵の高さの比で換算すると、高さ約 870 [px] の立ち絵では 4・8・12 [px] が約 2・4・6.5 [px] に当たる。既定の外周 6 [px] は「太い線」の段に近い
 - 白フチの太さの数値は見つからなかった（LINE の決まりにあるのは絵と枠の間の余白 約 10 [px] で、白フチの値ではない）。CLIP STUDIO「選択範囲でフチ取り」の作例画像を見ると、白フチは幅 320 [px] の絵で目分量 4〜5 [px]（幅の約 1.5 [%]）と細い。既定の 14 [px]（幅約 650 [px] の絵で約 2 [%]）はやや太めで、仮の値のまま
 - 出典の追加：MediBang「About the thickness of the line drawing」 https://medibangpaint.com/en/use/2021/08/about-the-thickness-of-the-line-drawing ／ LINE Creators Market 制作ガイドライン https://creator.line.me/ja/guideline/sticker/
-- 生成画像に `sticker_outline.py` をかける確認は、作業環境から Moda の書き出しファイルを取得できず、まだできていない
+- 生成画像に `sticker_outline.py` をかける確認は、2026-12-06 14時台に内蔵ブラウザのスクリーンショット経由で実施済み（JPEG のため少し劣化）。劣化のない透過 PNG での確認は未実施
