@@ -13,6 +13,7 @@
   --line   外周線の太さ [px]（1024 [px] 四方の絵で 5〜8 が目安）
   --white  白フチの太さ [px]（外周線のさらに外側）
   --color  外周線の色（16進数。参考元に合わせて赤みのこげ茶が既定）
+  --inset  シルエットを内側に削る幅 [px]（背景透過の後の白いにじみ対策。実画像で 2 を確認）
   --scale  太さの倍率（解像度が違う絵をそろえるとき。例：2048 [px] の絵なら 2）
 入力は背景が透過していること（Moda の remove_background や make_parts.py で透過にしてから使う）。
 """
@@ -43,6 +44,8 @@ def main() -> None:
     ap.add_argument("--color", default="6b3a2e")
     ap.add_argument("--scale", type=float, default=1.0)
     ap.add_argument("--alpha-threshold", type=int, default=128)
+    ap.add_argument("--inset", type=float, default=0,
+                    help="シルエットを内側に削る幅 [px]。背景透過のあとに残る白っぽいにじみ（ハロー）を消す。実画像では 2 が目安")
     a = ap.parse_args()
 
     img = Image.open(a.src).convert("RGBA")
@@ -51,6 +54,11 @@ def main() -> None:
     sil = alpha * 255 >= a.alpha_threshold
     # 小さな穴（腕と体のすき間など）は外周線の対象にしない：穴を埋めたシルエットを使う
     sil_filled = ndimage.binary_fill_holes(sil)
+    inset_r = max(0, round(a.inset * a.scale))
+    if inset_r:
+        # 縁のにじみを削る：削ったシルエットの外は透明にし、外周線がその位置から始まるようにする
+        sil_filled = ndimage.binary_erosion(sil_filled, structure=disk(inset_r))
+        arr[..., 3] = np.where(sil_filled, arr[..., 3], 0)
 
     line_r = max(0, round(a.line * a.scale))
     white_r = max(0, round(a.white * a.scale))
