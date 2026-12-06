@@ -88,3 +88,4 @@ Original chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sp
 - 2026-12-07 0:11 試作1からの部分修正（`refs/edit-from-proto1-2026-12-07.md`。2回、約 86 [クレジット]、残り約 129）：https://moda.app/canvas/32aef9a3-87a4-43a1-a72d-784f06dcb173 （修正1の控え https://moda.app/canvas/a428c269-5e86-4bdf-a041-bf136cb54f22）
   - 修正1（しるべ）：外ハネが消えまっすぐに、ほくろは目尻の下の外寄りで線画の色、頬の斜線あり。試作1との差は色 ±4 以内・線の太さ -0.05 [px]（check_proto.py）
   - 修正2（とい）：ウルフの段がはっきりし頭頂がぼさっと短く、毛先の長さは胸まで、シャツは外に出た、下まつ毛あり。ずれ＝眼鏡の上の縁が消えレンズの上に白い反射の線（06d と同じ）。色の差は +6 以内、線の太さ -0.02 [px]
+- 2026-12-07 0:53 ユーザー：ほくろをもっと小さく → 後処理 `scripts/touchup.py`（erase_circle で消し、dot で小さく描き直す）

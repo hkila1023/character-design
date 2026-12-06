@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""生成した絵に、小さな描き足し・消しを座標で加える（クレジットなしの後処理）。
+
+使い方:
+  python3 scripts/touchup.py in.png out.png ops.json
+ops.json は操作の配列。座標は元の画像の px。色は "#RRGGBB"（省略時は線画の色 #6B3A2E）。
+  {"op":"erase_circle","c":[x,y],"r":6}                 周り（半径 r+3〜r+6 の輪）の色の中央値で塗りつぶす（ほくろ・余計な点を消す）
+  {"op":"dot","c":[x,y],"r":3,"color":"#6B3A2E"}       丸い点（ほくろ）
+  {"op":"stroke","pts":[[x,y],...],"w":4,"taper":true} 線。taper=true で両端を細くする（まつ毛・髪の線）
+  {"op":"fill","pts":[[x,y],...],"color":"#1C2333","outline":3}  多角形を塗り、外周を線画の色で縁取る（シャツの裾など）
+  {"op":"erase_poly","pts":[[x,y],...]}                 多角形の中を周りの色の中央値で塗る（反射の線など細い線を消す）
+描画は 4 倍の大きさで描いてから縮めて、線のふちをなめらかにする。
+"""
+import json
+import sys
+import numpy as np
+from PIL import Image, ImageDraw
+
+LINE = '#6B3A2E'
+SS = 4
+
+
+def hexrgb(h):
+    h = h.lstrip('#')
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def ring_median(a, cx, cy, r0, r1):
+    h, w = a.shape[:2]
+    yy, xx = np.ogrid[:h, :w]
+    d = np.hypot(xx - cx, yy - cy)
+    m = (d >= r0) & (d <= r1)
+    return tuple(int(v) for v in np.median(a[m][:, :3], axis=0))
+
+
+def poly_ring_median(a, pts, pad=4):
+    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+    x0, x1 = max(min(xs) - pad, 0), min(max(xs) + pad, a.shape[1] - 1)
+    y0, y1 = max(min(ys) - pad, 0), min(max(ys) + pad, a.shape[0] - 1)
+    mask = Image.new('L', (a.shape[1], a.shape[0]), 0)
+    ImageDraw.Draw(mask).polygon([tuple(p) for p in pts], fill=255)
+    mk = np.asarray(mask) > 0
+    box = np.zeros_like(mk); box[y0:y1 + 1, x0:x1 + 1] = True
+    ring = box & ~mk
+    return tuple(int(v) for v in np.median(a[ring][:, :3], axis=0))
+
+
+def main():
+    src, dst, opsf = sys.argv[1:4]
+    im = Image.open(src).convert('RGBA')
+    ops = json.load(open(opsf))
+    for o in ops:
+        a = np.asarray(im)
+        layer = Image.new('RGBA', (im.width * SS, im.height * SS), (0, 0, 0, 0))
+        d = ImageDraw.Draw(layer)
+        k = o['op']
+        if k == 'erase_circle':
+            (cx, cy), r = o['c'], o['r']
+            col = ring_median(a, cx, cy, r + 3, r + 6)
+            d.ellipse([(cx - r) * SS, (cy - r) * SS, (cx + r) * SS, (cy + r) * SS], fill=col + (255,))
+        elif k == 'dot':
+            (cx, cy), r = o['c'], o['r']
+            d.ellipse([(cx - r) * SS, (cy - r) * SS, (cx + r) * SS, (cy + r) * SS], fill=hexrgb(o.get('color', LINE)) + (255,))
+        elif k == 'stroke':
+            pts = o['pts']; w = o.get('w', 3); col = hexrgb(o.get('color', LINE)) + (255,)
+            n = len(pts) - 1
+            for i in range(n):
+                t0, t1 = i / n, (i + 1) / n
+                f = (lambda t: max(0.25, 1 - abs(2 * t - 1))) if o.get('taper', True) else (lambda t: 1)
+                ww = max(1, int(round(w * SS * (f(t0) + f(t1)) / 2)))
+                p0 = (pts[i][0] * SS, pts[i][1] * SS); p1 = (pts[i + 1][0] * SS, pts[i + 1][1] * SS)
+                d.line([p0, p1], fill=col, width=ww)
+                d.ellipse([p1[0] - ww / 2, p1[1] - ww / 2, p1[0] + ww / 2, p1[1] + ww / 2], fill=col)
+        elif k == 'fill':
+            pts = [(x * SS, y * SS) for x, y in o['pts']]
+            d.polygon(pts, fill=hexrgb(o['color']) + (255,))
+            if o.get('outline', 0):
+                d.line(pts + [pts[0]], fill=hexrgb(LINE) + (255,), width=int(o['outline'] * SS), joint='curve')
+        elif k == 'erase_poly':
+            col = poly_ring_median(a, o['pts'])
+            d.polygon([(x * SS, y * SS) for x, y in o['pts']], fill=col + (255,))
+        else:
+            raise SystemExit('unknown op ' + k)
+        layer = layer.resize(im.size, Image.LANCZOS)
+        im = Image.alpha_composite(im, layer)
+    im.save(dst)
+    print('saved', dst, len(ops), 'ops')
+
+
+if __name__ == '__main__':
+    main()
