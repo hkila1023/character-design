@@ -13,16 +13,13 @@ PROPORTIONS
 - Exactly 2 heads tall: the head including the hair, from the top of the hair to the chin, is as tall as the whole body from the chin to the soles of the shoes (a 1:1 ratio). The chin sits exactly at half of the figure's total height. The body below the chin is compact and stubby, no taller than the head.
 - The head is clearly wider than the shoulders. Very short neck. Small slim torso; very short stubby legs. Short chubby arms ending at the upper thigh. Small hands with short simple fingers. Tiny feet.
 
-FACE (shared)
+FACE
 - Big round soft face with a small rounded chin. Pale, slightly pinkish fair skin (#FDE3DA), cool and clean, with soft pink skin shadows (#F7BBC5) under the bangs, under the chin and on the neck; the skin stays pinkish white, never cream or yellow.
 - Very large vertically long eyes, each about as tall as one fifth of the head, set low on the face with the eye centers a little below the middle of the head and wide apart, with about one eye-width between them.
 - Irises with a vertical gradient from a darker top to a lighter bottom, a dark round pupil, and a thin darker ring around the iris. Each eye has the same two bright pure-white highlights: one big oval highlight at the upper left of the iris and one small round highlight at the lower right, the same size and position in both eyes, only simple round and oval highlights.
 - Thick upper eyelid line, thin short soft eyebrows placed high above the eyes, a tiny dot-like nose, a small simple mouth.
 
-HAIR (shared rendering)
-- Voluminous hair split into large pointed locks, each lock shaded with a darker tone under the bangs and on the lower right, a color gradient toward the tips, and a few soft pale oval shine spots on the upper left of the head.
-
-HAIR (shared rendering)
+HAIR RENDERING
 - Voluminous hair split into large pointed locks, each lock shaded with a darker tone under the bangs and on the lower right, a color gradient toward the tips, and a few soft pale oval shine spots on the upper left of the head.
 
 SHIRUBE
@@ -46,9 +43,9 @@ SHIRUBE
 LINEART
 - Bold, clearly visible ink lines in warm dark reddish-brown (#6B3A2E), drawn like a brush pen with strong thick-and-thin variation, in three weights:
   - the outer contour around the whole silhouette is bold and heavy everywhere, the heaviest line in the image, about twice as thick as the part outlines;
-  - medium lines for the outline of each part (face contour, bangs and each hair lock, ears, collars, sleeves, scarf, jacket, necktie, skirt and slacks, hands and shoes) and for the thick upper eyelids;
+  - medium lines for the outline of each part (face contour, bangs and each hair lock, the braid, ears, sailor collar, sleeves, scarf, skirt, socks, hands and shoes) and for the thick upper eyelids;
   - fine lines for hair strands, fabric wrinkles, pleats, lower eyelids, eyebrows, nose and mouth.
-- Each line clearly changes thickness along its length: it swells to its widest on the shadow side (lower right), where one form overlaps another and where lines meet, and narrows on the lit side (upper left), where the outer contour is still bold. Hair tips and wrinkle lines taper to sharp points at both ends. The glasses frame and the star emblems keep an even width.
+- Each line clearly changes thickness along its length: it swells to its widest on the shadow side (lower right), where one form overlaps another and where lines meet, and narrows on the lit side (upper left), where the outer contour is still bold. Hair tips and wrinkle lines taper to sharp points at both ends. The star emblem and the star hair tie keep an even width.
 
 COLORING
 - Soft light from the upper left; shadows on the lower right side of each form.
