@@ -145,6 +145,40 @@
 - Google Cloud「Ultimate prompting guide for Nano Banana」 https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana
 - 弱い点：11-1〜11-5 は講座記事と制作者のブログの文章で、作例の画像は見ていない。配色の比率（例 70:25:5）を数値で示す公式の資料は見つからなかった
 
+## 12. 線画全体の強弱（再調査。2026-12-06 21時台）
+ユーザー指示（2026-12-06 21:46）：線の強弱は外周線だけでなく線画にも付ける。理解していないので、もう一度調べる。
+反省：これまでは「外周は太く、内側は細く」の2段だけで理解し、スクリプトも外周だけを扱っていた。実際の線画の強弱は、線の種類ごとの太さの段（12-1）と、1本の線の中での太さの変化（12-2）の2つでできている。
+
+### 12-1. 線の種類ごとの太さ（3段に分ける）
+- 初心者向けの整理として、線を「太く濃い／中くらい／細く薄い」の3段に分ける。すべての線が太いと、どの線も目立たなくなる（Proko「How to Draw with Line Weight」）
+- 太い段：シルエットの外周。いちばん目を引かせたい所には、さらに太い線を使う（Proko）
+- 中の段：パーツごとの輪郭。顔の輪郭、前髪と髪の束の外形、襟・袖・すそなど（MediBang「線画の強弱が苦手な人向け」＝パーツごとの外側の線を太く）
+- 細い段：髪の流れ、服のしわ（質感の線）、最も小さい細部。しわは布の引っ張られる向きに沿って細く描く（MediBang「line drawing re」）。しわは輪郭より細い線で描く（CLIP STUDIO「キャラクター線画の基本」）
+- 実測（2-2）：強弱ありの作例では、外周はしわの約3〜4倍の太さで、しわは色も薄い灰色だった。→ 高さ約 870 [px] の立ち絵の目安：外周 6 [px]、パーツの輪郭 3〜4 [px]、内側 1〜2 [px]（Claude の換算。弱い点）
+- 目：上まぶたの線をいちばん太く、内側は細く（目の描き方の解説記事。4章）
+
+### 12-2. 1本の線の中で太さを変える場所
+- 影の側（光源の反対）は太く、光の側はとても細く、または線をなくすと光って見える（Proko、CLIP STUDIO TIPS「Control line drawing strength」）
+- 重なり・交点は太く：線が交わる所、物が接する所の線を太くすると前後が分かる（CLIP STUDIO TIPS、Proko）。前髪から肌に影が落ちる所や、前髪の流れの交点、しわの交点に線を足して太くする（「溜まり」に当たる）（CLIP STUDIO「キャラクター線画の基本」）
+- 加筆しない所：影が落ちない後ろ髪や、肩にかかる髪（同）
+- 近い物は太く、遠い物は細く。1つの物の中でも、手前の角や縁を太くし、奥へ向かって細くする（Proko、MediBang）
+- 形のふくらみ・曲がり目は太く、平らな所は細く（Proko）
+- 入り抜き：線の描き始めと終わりを細くする。髪の毛先や布のなびきで効果が大きい。眼鏡の縁のような機械的な形は太さをそろえるので、すべての線にはかけない（ココナラ「生きた線画を描く裏ワザ」）
+- 描き方の順序：まず均一な線で正確に描き、あとから影の側・交点に加筆して強弱を付ける2段階（CLIP STUDIO「キャラクター線画の基本」）
+
+### 12-3. 2人の絵での付け方（Claude の結論）
+- 生成の指示文：線を3段（外周・パーツの輪郭と上まぶた・髪の流れ／しわ／下まぶた／鼻／口）に分けて書き、影の側・重なり・交点で太く、光の側で細く、毛先としわの両端を細く抜き、眼鏡の縁と校章は太さをそろえる、と書く（2人の固定アンカーに反映済み）
+- 後処理：今の `sticker_outline.py` は外周だけ。内側の線にも強弱を付けるには、線の画素を取り出し、(1) 影の側に向いた線を太らせる、(2) 交点に小さな溜まりを足す、(3) 線の端を細くする、という処理が要る。試作の絵で効果を確かめてから作る（未実装）
+- 弱い点：生成 AI が3段の太さを守るかは未確認。12-1 の [px] の目安は1枚の作例からの換算
+
+### 12-4. 出典（追加）
+- Proko「How to Draw with Line Weight」 https://www.proko.com/course-lesson/how-to-draw-with-line-weight/notes
+- CLIP STUDIO TIPS「Control line drawing strength」 https://tips.clip-studio.com/en-us/articles/8846
+- CLIP STUDIO「キャラクター線画の基本の描き方」 https://www.clipstudio.net/oekaki/archives/153211
+- MediBang「line drawing re」 https://medibangpaint.com/en/use/2022/08/line-drawing-re
+- ココナラ「その線、死んでない？“生きた線画”を描くための3つの裏ワザ 第三弾」 https://coconala.com/blogs/5616558/636301
+- CLIP STUDIO TIPS「Using Line Weight to Describe Object Weight」 https://tips.clip-studio.com/en-us/articles/3772 （接する所の線を細くする方法もあり、決まりは1つではない）
+
 ## 出典
 - MediBang「Technique to draw line art three dimensionally」 https://medibangpaint.com/en/use/2021/04/technique-to-draw-line-art-three-dimensionally
 - MediBang「How to draw a line drawing for people who are not good at the strength of line drawing」 https://medibangpaint.com/en/use/2022/07/how-to-draw-a-line-drawing-for-people-who-are-not-good-at-the-strength-of-line-drawing
