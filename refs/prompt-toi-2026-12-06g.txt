@@ -1,0 +1,66 @@
+Draw an original character design illustration of one chibi SD anime girl, Toi (partner, female with a slightly androgynous look), standing alone, full body, on a plain background. Clean digital anime illustration with crisp lines, flat clean color areas and soft gradients, in the style of a Japanese bishoujo-game SD sprite. The image contains only the girl and the plain background, with no lettering.
+
+POSE
+- The whole figure from the top of the hair to the soles of the shoes, centered, with clear empty background around her.
+- Clear three-quarter view, not a front view: her body and face are turned about 35 degrees toward the viewer's left; her nose, chest and toes point toward the viewer's left. The side of her face toward the viewer's left is drawn narrower and partly turned away, the far eye is slightly narrower than the near eye, and the near shoulder comes forward. She glances at the viewer with her eyes.
+- She stands straight and relaxed with feet slightly apart, arms hanging relaxed at her sides and held slightly away from the body so a little background shows between each arm and the torso, hands open and relaxed.
+
+REFERENCE IMAGE
+- The attached reference image is an earlier draft of this character pair and is the target look. Match its art style closely: its line thickness and dark reddish-brown line color, its bold outer contour, the way it draws the eyes, hair locks and shine, its soft cel shading, and its clean, cool color tone (pinkish white skin, pure white fabric).
+- Draw only the girl on the right with pink hair and glasses from the reference (Toi), alone. Where the text below differs from the reference, follow the text: especially the exactly 2-heads-tall proportions, the pose and the details listed below.
+
+PROPORTIONS
+- Exactly 2 heads tall: the head including the hair, from the top of the hair to the chin, is as tall as the whole body from the chin to the soles of the shoes (a 1:1 ratio). The chin sits exactly at half of the figure's total height. The body below the chin is compact and stubby, no taller than the head.
+- The head is clearly wider than the shoulders. Very short neck. Small slim torso; very short stubby legs. Short chubby arms ending at the upper thigh. Small hands with short simple fingers. Tiny feet.
+
+FACE (shared)
+- Big round soft face with a small rounded chin. Pale, slightly pinkish fair skin (#FDE3DA), cool and clean, with soft pink skin shadows (#F7BBC5) under the bangs, under the chin and on the neck; the skin stays pinkish white, never cream or yellow.
+- Very large vertically long eyes, each about as tall as one fifth of the head, set low on the face with the eye centers a little below the middle of the head and wide apart, with about one eye-width between them.
+- Irises with a vertical gradient from a darker top to a lighter bottom, a dark round pupil, and a thin darker ring around the iris. Each eye has the same two bright pure-white highlights: one big oval highlight at the upper left of the iris and one small round highlight at the lower right, the same size and position in both eyes, only simple round and oval highlights.
+- Thick upper eyelid line, thin short soft eyebrows placed high above the eyes, a tiny dot-like nose, a small simple mouth.
+
+HAIR (shared rendering)
+- Voluminous hair split into large pointed locks, each lock shaded with a darker tone under the bangs and on the lower right, a color gradient toward the tips, and a few soft pale oval shine spots on the upper left of the head.
+
+HAIR (shared rendering)
+- Voluminous hair split into large pointed locks, each lock shaded with a darker tone under the bangs and on the lower right, a color gradient toward the tips, and a few soft pale oval shine spots on the upper left of the head.
+
+TOI
+- Hair color: soft pastel pink (#F4A9BE) fading to rose (#D9667F) at the tips, with soft deeper pink shadows (#E89AAE); the pink stays a clean, cool pastel pink.
+- Hair shape: a distinct, strongly layered wolf cut. The top is a short, shaggy, rounded crown of spiky choppy layers with lots of volume, ending around the ears and cheeks. Below it the hair steps down clearly into longer, thinner, wispy tails at the sides and the nape, so the short top layer and the long thin tails read as two separate layers. The longest tails end at the upper chest, at armpit height, well above the elbows; her hair is clearly short-to-medium, far shorter than waist length. Jagged, tapered, separated ends that flick outward. Airy uneven spiky bangs falling to the top of the glasses frame, partly covering the eyebrows, with the eyes fully visible. All hair loose and untied.
+- Eyebrows: thin, rose (#C9637A), partly hidden by the bangs.
+- Glasses: full-rim black glasses (#1E1E24): each lens is surrounded on all four sides by a closed black rectangular rim with slightly rounded corners, the top edge of the rim drawn as solidly as the bottom edge, each lens a little wider than the eye. One plain straight bridge joins the two rims. Thin temple arms leave the outer top corner of each rim and disappear straight into the hair right away; the area beside each lens is clean, only hair and skin. The lenses are see-through glass drawn with no shine marks, so the eyes behind them look exactly like eyes without glasses, with their bright white highlights.
+- Eyes: very large vertically long eyes with a flat, slightly lowered upper eyelid covering the top third of the iris (big calm half-lidded jito-me). Sky-blue irises (#A9CBE6) shading from deeper blue (#5E8FC0) at the top to light blue at the bottom, dark navy pupils. Each of her eyes has two bright pure-white highlights, drawn on the iris itself: one big oval highlight at the upper left of the iris and one small round highlight at the lower right, large and clearly visible.
+- Eyelashes: at the outer corner of each eye, two clearly defined, bold upper lashes flicking outward above the lid line, and two small, smaller lower lashes at the outer corner of each lower lid, short and few.
+- Cheeks: only a faint smooth blush (#F8C6C6).
+- Expression: small neutral closed mouth, calm and slightly sleepy look.
+- Outfit:
+  - Short cropped white jacket (#F9F9FC) with small lapels, worn open, its hem ending a little above the waist so the loose, untucked navy shirt shows below it. Long jacket sleeves reaching the wrists, with the navy shirt cuffs showing slightly at the wrists.
+  - Small gray star school emblem (#9A9AA8) on the left chest of the jacket (the viewer's right).
+  - Very dark navy collared shirt (#1C2333, almost black), buttoned up to the collar and worn untucked: the shirt hem hangs loose outside the slacks, below the jacket hem, covering the waistband of the slacks and ending at the upper hips.
+  - Sky-blue necktie (#7FB2DE) with a neat small knot at the collar, the tip ending at the waist.
+  - Straight light gray slacks (#D8D8E0) reaching the shoes.
+  - Dark brown loafers (#5B3A29).
+
+LINEART
+- Bold, clearly visible ink lines in warm dark reddish-brown (#6B3A2E), drawn like a brush pen with strong thick-and-thin variation, in three weights:
+  - the outer contour around the whole silhouette is bold and heavy everywhere, the heaviest line in the image, about twice as thick as the part outlines;
+  - medium lines for the outline of each part (face contour, bangs and each hair lock, ears, collars, sleeves, scarf, jacket, necktie, skirt and slacks, hands and shoes) and for the thick upper eyelids;
+  - fine lines for hair strands, fabric wrinkles, pleats, lower eyelids, eyebrows, nose and mouth.
+- Each line clearly changes thickness along its length: it swells to its widest on the shadow side (lower right), where one form overlaps another and where lines meet, and narrows on the lit side (upper left), where the outer contour is still bold. Hair tips and wrinkle lines taper to sharp points at both ends. The glasses frame and the star emblems keep an even width.
+
+COLORING
+- Soft light from the upper left; shadows on the lower right side of each form.
+- Anime cel shading with one or two shadow tones softly blended with gentle airbrush gradients, shadows tinted lavender-purple, soft lavender-gray cel shadows (#E4E0EC) on the white fabric, clean matte colors and simple large shapes.
+
+BACKGROUND
+- Plain flat light gray (#E6E6EA) filling the whole image; the bold outer contour is the final edge of the character.
+
+KEY POINTS TO GET EXACTLY RIGHT
+1. Match the reference image's line thickness, bold outer contour and clean, cool colors; strong thick-and-thin line variation.
+2. Exactly 2 heads tall: head (top of hair to chin) and body (chin to soles) the same height.
+3. Clear three-quarter view turned toward the viewer's left.
+4. A clearly layered wolf cut: short shaggy crown and long thin wispy tails ending at armpit height.
+5. Full-rim glasses: a closed rim on all four sides of each lens, a bridge, and temple arms going straight into the hair; see-through lenses with no shine marks.
+6. Each eye with one big oval and one small round pure-white highlight on the iris; two bold upper lashes and two small lower lashes at each outer corner.
+7. The navy shirt worn untucked, its loose hem hanging below the jacket over the top of the slacks.
