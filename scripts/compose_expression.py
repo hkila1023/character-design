@@ -15,7 +15,7 @@
 """
 import argparse, json, os, subprocess, sys
 import numpy as np, cv2
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
@@ -23,6 +23,7 @@ ap.add_argument('base'); ap.add_argument('ai'); ap.add_argument('out')
 ap.add_argument('--regions', required=True)
 ap.add_argument('--parts', default='eyes,mouth')
 ap.add_argument('--extra', nargs='*', default=[], help='追加で重ねる範囲 x0,y0,x1,y1（汗・赤みなど）')
+ap.add_argument('--keep', nargs='*', default=[], help='BASE のまま残す範囲 x0,y0,x1,y1（ほくろなど。AI が大きく描き直すとき）')
 ap.add_argument('--mouth-dy', type=int, default=0, help='AI の口を上下にずらす [px]（口の位置が高すぎる・低すぎるとき）')
 ap.add_argument('--chin', type=int, default=None)
 ap.add_argument('--line', type=float, default=None)
@@ -31,7 +32,7 @@ R = json.load(open(a.regions))
 
 base = cv2.imread(a.base); ai = cv2.imread(a.ai)
 bg = cv2.cvtColor(base, cv2.COLOR_BGR2GRAY); ag = cv2.cvtColor(ai, cv2.COLOR_BGR2GRAY)
-x0, y0, x1, y1 = R['match_box']                       # 手本：目と前髪（口は表情で変わるので入れない）
+x0, y0, x1, y1 = R['match_box']                       # 手本：頭の上と前髪（目・口は表情で変わるので入れない）
 tmpl = bg[y0:y1, x0:x1]
 
 def search(scales, img, step_img=1.0):
@@ -71,6 +72,12 @@ for e in a.extra:
     d.rectangle([int(v) for v in e.split(',')], fill=255)
 feather = R.get('feather', 5)
 mask = mask.filter(ImageFilter.GaussianBlur(feather)); mouth_mask = mouth_mask.filter(ImageFilter.GaussianBlur(3))
+if a.keep:
+    k = Image.new('L', (W, H), 255); dk = ImageDraw.Draw(k)
+    for e in a.keep:
+        dk.ellipse([int(v) for v in e.split(',')], fill=0)
+    k = k.filter(ImageFilter.GaussianBlur(2))
+    mask = ImageChops.multiply(mask, k); mouth_mask = ImageChops.multiply(mouth_mask, k)
 out = Image.fromarray(cv2.cvtColor(base, cv2.COLOR_BGR2RGB))
 lay = Image.fromarray(cv2.cvtColor(layer, cv2.COLOR_BGR2RGB))
 out = Image.composite(lay, out, mask)

@@ -88,3 +88,11 @@ Original chibi SD anime girl, exactly 2 heads tall (the head, including the hair
 - 2026-12-07 14:26 ユーザー：眼鏡の上の白い線は覆わなくて良い → 上の縁の描き足しをやめ、試作1の眼鏡のまま。出力 toi-nolash-norim-2head-(outline|nooutline)-2026-12-07.png（refs/touchup-ops-2026-12-07-norim.json → hem_shift dy=30）。指示文の眼鏡も「見本どおり、レンズの上に細い白い反射の線」に変更
 - 2026-12-07 16:20 パーツをレイヤーに分けた（色で分ける方法）：scripts/split_layers.py・refs/layers-toi-2026-12-07.json。出力 /mnt/project-files/character-design/layers-toi-2026-12-07/ と .zip。眉は前髪に隠れているため層なし
 - 2026-12-07 19:14 ユーザー：といはこれで OK
+- 2026-12-08 0:50 表情 7 枚をユーザーの PC の Claude Code で作成（Moda nano-banana-pro 2K、新しいアカウント。画像は PC の expressions/out/toi_<表情>_*.png、一覧 out/summary.png。リポジトリには入れない）。すべて1回目を採用
+  - 笑顔 happy：ジト目のまま下まぶたが上がる・小さく閉じた笑み
+  - 困り trouble：目を横へ・波線の口・頭の右に水色の汗（--extra 830,480,915,630）。AI は頬にも小さな汗を描いたが重ねていない
+  - 怒り angry：目が鋭く細い・大きく開けた口（--extra 435,765,620,885）。頬のふくらみの記号は重ねていない
+  - 照れ shy：レンズの中から頬まで強い赤み（--extra 260,630,790,840）・波線の口。口の右下に小さな汗が入った
+  - 驚き surprise：ジト目が大きく丸く開く・丸い口
+  - 呆れ fedup：上まぶたが平らに下がる・横に寄せた一文字の口
+  - 納得 nod：閉じた目（下向きの弧）・小さな笑み。眼鏡の上の縁が少し薄い

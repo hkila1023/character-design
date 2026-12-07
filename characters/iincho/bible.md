@@ -95,3 +95,10 @@ Original chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sp
 - 2026-12-07 20:10 ユーザー：ほくろを小さく → 半径 5→3.5 [px]（書き出し 3782×2400 上。案A を採用として出力、案B 2.5 [px] も用意）。レイヤーも案A で作り直し
 - 2026-12-07 20:16 ユーザー決定：ほくろは案B（半径 2.5 [px]、書き出し 3782×2400 上）。外周線をといに合わせる → sticker_outline --line 7（とい・しるべとも外周の暗い線の中央値 19 [px]、/tmp の edge 測定）。出力 shirube-2head-(transparent|nooutline)-final-2026-12-07.png、レイヤーも作り直し
 - 2026-12-07 23:45 表情「笑顔」を1枚（Moda nano-banana-pro、約 42 [クレジット]、残り 21）。キャンバス https://moda.app/canvas/dd9ff0b3-9a87-4a05-b99a-984a48f958df 。AI は口を開けた笑顔にしたが、目は細めなかった → 口だけを完成版に重ねた。出力 /mnt/project-files/character-design/expressions/shirube-happy-*.png
+- 2026-12-08 0:50 表情 6 枚をユーザーの PC の Claude Code で作成（Moda nano-banana-pro 2K、新しいアカウント。画像は PC の expressions/out/shirube_<表情>_*.png、一覧 out/summary.png。リポジトリには入れない）。共通：目・口に加え眉（--extra 450,455,650,545 790,455,935,545）を重ね、AI が大きく描き直すほくろは --keep 458,722,516,782 で完成版のまま残す
+  - 困り trouble：困り眉・波線の口・頭の左に水色の汗（--extra 205,370,300,540）。目の変化は小さい
+  - 怒り angry：眉が中央へ下がる・目を細める・口を小さく開ける。頬のふくらみは弱い
+  - 照れ shy：頬から鼻まで強い赤み（--extra 400,665,970,805）・波線の口。目をそらす動きは弱い
+  - 驚き surprise：目を大きく丸く・瞳が小さく・眉が上がる・丸い口
+  - 得意げ proud：2回目を採用（1回目は半目にならず）。半目・眉を上げる・片側が上がった笑み
+  - 考え中 think：目を上へ・眉を傾ける・口を横に寄せた一文字
