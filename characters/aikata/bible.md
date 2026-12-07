@@ -87,3 +87,4 @@ Original chibi SD anime girl, exactly 2 heads tall (the head, including the hair
 - 2026-12-07 14:22 ユーザー：まつ毛はユーザーが自分で描く → 足したまつ毛なし（ほくろ・眼鏡の上の縁・シャツ丈A は反映）を出力：toi-nolash-2head-outline-2026-12-07.png（白フチ・外周線つき）／toi-nolash-2head-nooutline-2026-12-07.png（透過のみ）。手順 refs/touchup-ops-2026-12-07-nolash.json → hem_shift.py dy=30
 - 2026-12-07 14:26 ユーザー：眼鏡の上の白い線は覆わなくて良い → 上の縁の描き足しをやめ、試作1の眼鏡のまま。出力 toi-nolash-norim-2head-(outline|nooutline)-2026-12-07.png（refs/touchup-ops-2026-12-07-norim.json → hem_shift dy=30）。指示文の眼鏡も「見本どおり、レンズの上に細い白い反射の線」に変更
 - 2026-12-07 16:20 パーツをレイヤーに分けた（色で分ける方法）：scripts/split_layers.py・refs/layers-toi-2026-12-07.json。出力 /mnt/project-files/character-design/layers-toi-2026-12-07/ と .zip。眉は前髪に隠れているため層なし
+- 2026-12-07 19:14 ユーザー：といはこれで OK

@@ -20,7 +20,7 @@ h = np.where(mx == r, ((g - b) / d) % 6, np.where(mx == g, (b - r) / d + 2, (r -
 yy, xx = np.mgrid[0:H, 0:W]
 def box(k):
     m = np.zeros((H, W), bool)
-    for x0, y0, x1, y1 in R[k]: m[y0:y1, x0:x1] = True
+    for x0, y0, x1, y1 in R.get(k, []): m[y0:y1, x0:x1] = True
     return m
 eye, mouth, brow, glasses_band, slacks, shoes, face = (box(k) for k in ('eyes', 'mouth', 'brows', 'glasses', 'slacks', 'shoes', 'face'))
 cheek = box('cheeks')
@@ -28,7 +28,9 @@ op = al > 8
 reddish = (h < 0.06) | (h > 0.92)
 line = op & (v < 0.62) & (s > 0.3) & reddish
 dark_neutral = op & (v < 0.42) & ~line
-pink = op & ((h > 0.88) | (h < 0.02)) & (s > 0.16) & ~line
+hl, hh = R.get('hair_h', [0.88, 0.02])   # 髪の色相の範囲（0〜1。lo>hi なら赤をまたぐ）。とい＝ピンク、しるべ＝水色 [0.5, 0.68]
+hue_in = ((h >= hl) | (h <= hh)) if hl > hh else ((h >= hl) & (h <= hh))
+pink = op & hue_in & (s > R.get('hair_s', 0.16)) & ~line   # pink＝髪の色
 # 顔の中の薄いピンク（肌の影・頬の赤み）は肌にする
 face_pink = pink & cheek   # 頬の赤みだけ肌に入れる（前髪のピンクを肌にしないため）
 pink &= ~face_pink
@@ -36,6 +38,11 @@ skin = face_pink | op & ~line & ~pink & (((h < 0.13) | (h > 0.95)) & (s > 0.05) 
 whiteish = op & (s < 0.16) & (v > 0.62) & ~skin & ~pink
 blue = op & (h > 0.5) & (h < 0.72) & (s >= 0.16) & (v > 0.55)
 navy = op & (h > 0.5) & (h < 0.8) & (v <= 0.55) & ~line
+
+def box_m(bs):
+    m = np.zeros((H, W), bool)
+    for x0, y0, x1, y1 in bs: m[y0:y1, x0:x1] = True
+    return m
 
 def inside(mask, boxmask, frac=0.75):
     """mask の連結したかたまりのうち、frac 以上が boxmask の中にあるものだけ残す（髪の線などを拾わないため）"""
@@ -65,22 +72,40 @@ L['眉'] = inside(rest & brow & reddish & (v < 0.9), brow, 0.95) if R.get('brows
 rest &= ~L['眉']
 L['線画'] = rest & line
 rest &= ~L['線画']
-L['髪'] = rest & pink
+for name, spec in R.get('box_layers', {}).items():   # 範囲で決めるパーツ（スカーフ・スカート・靴下・髪留めなど）
+    m = rest & box_m(spec['boxes'])
+    if 'hue' in spec:   # 色相の範囲（スカーフのピンク・髪留めの金など）
+        lo, hi = spec['hue']; m &= ((h >= lo) | (h <= hi)) if lo > hi else ((h >= lo) & (h <= hi))
+    if 's_min' in spec: m &= s >= spec['s_min']
+    if 'v_max' in spec: m &= (v <= spec['v_max']) | line
+    for ex in spec.get('exclude', []):
+        m &= ~{'skin': skin, 'hair': pink, 'line': line}[ex]
+    L[name] = m; rest &= ~m
+L['髪'] = rest & pink & ~box_m(R.get('not_hair', []))   # not_hair：髪と同じ色の小物（胸の星など）
 rest &= ~L['髪']
 L['肌'] = rest & skin
 rest &= ~L['肌']
 L['スラックス'] = rest & slacks
 rest &= ~L['スラックス']
-L['ネクタイ'] = rest & blue & (yy > R['tie_y'])
-rest &= ~L['ネクタイ']
-L['シャツ'] = rest & (navy | dark_neutral) & (yy > R['tie_y'])
-rest &= ~L['シャツ']
-L['ジャケット'] = rest & (yy > R['tie_y'])
-rest &= ~L['ジャケット']
+if R.get('toi_outfit', True):
+    L['ネクタイ'] = rest & blue & (yy > R['tie_y'])
+    rest &= ~L['ネクタイ']
+    L['シャツ'] = rest & (navy | dark_neutral) & (yy > R['tie_y'])
+    rest &= ~L['シャツ']
+L[R.get('top_name', 'ジャケット')] = rest & (yy > R['tie_y']) & (box_m(R['top_boxes']) if 'top_boxes' in R else True)   # top_boxes の外の残り（髪の白い毛先など）は近いレイヤーへ
+rest &= ~L[R.get('top_name', 'ジャケット')]
 L['肌'] |= rest & (yy <= R['tie_y'])   # 首など、顔より上の残り
 rest &= ~L['肌']
-rest &= ~L['ジャケット']
-order = ['髪', '肌', 'スラックス', '靴', 'シャツ', 'ネクタイ', 'ジャケット', '目', '眉', '口', '線画', '眼鏡']
+# 残り（境目の中間色や、範囲の外の毛先など）：最も近いレイヤーへ（目・口には足さない）
+if rest.any():
+    cand = [n for n in L if L[n].any() and n not in ('目', '眉', '口', '眼鏡')]
+    dist = np.stack([ndimage.distance_transform_edt(~L[n]) for n in cand])
+    near = np.argmin(dist, 0)
+    for i, n in enumerate(cand):
+        L[n] = L[n] | (rest & (near == i))
+    rest[:] = False
+top = ['目', '眉', '口', '線画', '眼鏡']
+order = [n for n in L if n not in top] + top
 os.makedirs(out, exist_ok=True)
 from psd_tools import PSDImage
 from psd_tools.api.layers import PixelLayer
@@ -96,7 +121,7 @@ for i, n in enumerate(order):
     lay[~m] = 0   # 透明な所は色も 0 にする（ファイルを小さくするため）
     li = Image.fromarray(lay.astype('uint8'), 'RGBA')
     p = f'{out}/{i+1:02d}_{n}.png'; li.save(p); pngs.append((n, li))
-    ly = PixelLayer.frompil(li, psd, EN[n], 0, 0)
+    ly = PixelLayer.frompil(li, psd, EN.get(n, f'layer{i+1}'), 0, 0)
     ly._record.tagged_blocks.set_data(Tag.UNICODE_LAYER_NAME, n)   # 日本語の名前（ソフトはこちらを表示）
     psd.append(ly)
     print(n, int(m.sum()))
