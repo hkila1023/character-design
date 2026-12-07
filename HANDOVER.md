@@ -32,3 +32,4 @@
 - 新キャラは今日（12-07）のバズのワケには使わない。trendnote 側は CHARA_CAST 未設定のままで、今までのキャラで動く（確認済み）
 - 2:10 といのシャツは元の裾の形のまま下へ（scripts/hem_shift.py）、まつ毛は目尻の端へ（refs/touchup-ops-2026-12-07c.json）。指示文を 2026-12-07 版に更新（refs/prompt-*-2026-12-07.txt）。いずれもユーザーの確認待ち
 - 2:13 といのシャツの丈は A（dy=30）に決定。指示文 refs/prompt-toi-2026-12-07.txt も更新
+- 14:22 まつ毛はユーザーが手描き。まつ毛なし版を出力済み（/mnt/project-files/character-design/toi-nolash-*）。ユーザーの描き込み待ち

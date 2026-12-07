@@ -84,3 +84,4 @@ Original chibi SD anime girl, exactly 2 heads tall (the head, including the hair
 - 2026-12-07 2:05 ユーザー：全てを読み直し修正した指示文を書き出す → `refs/prompt-toi-2026-12-07.txt`（向き＝試作1、髪＝試作1のまま、まつ毛＝まぶたの線の端から生える先細り2本をまぶたの高さで、眼鏡の上の縁に白い線なし、シャツ＝試作1の裾の形のまま長く外へ）
 - 2026-12-07 2:09 ユーザー：シャツの長さを戻して → 1:30 版の長さに合わせ、2:10 の形のまま 118 [px] 下へ（hem_shift.py の dy=118）。出力 toi-2head-transparent-2026-12-07d.png
 - 2026-12-07 2:13 ユーザー決定：シャツの丈は A（元の裾の形のまま 30 [px] 下へ。hem_shift.py の dy=30）。出力 toi-2head-transparent-2026-12-07-final.png。指示文の丈も「わずかに長く、ウエストを隠す程度」に更新
+- 2026-12-07 14:22 ユーザー：まつ毛はユーザーが自分で描く → 足したまつ毛なし（ほくろ・眼鏡の上の縁・シャツ丈A は反映）を出力：toi-nolash-2head-outline-2026-12-07.png（白フチ・外周線つき）／toi-nolash-2head-nooutline-2026-12-07.png（透過のみ）。手順 refs/touchup-ops-2026-12-07-nolash.json → hem_shift.py dy=30
