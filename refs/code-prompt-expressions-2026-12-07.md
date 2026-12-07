@@ -15,7 +15,8 @@
 
 ## 準備
 1. GitHub の hkila1023/character-design を、このフォルダの中に clone する（既にあれば git pull）。CLAUDE.md、.claude/skills/character-design/SKILL.md の「表情差分の作り方」、refs/prompt-expressions-paste-2026-12-07.md、refs/expr-shirube.json、refs/expr-toi.json だけを読む。決まり：画像ファイルはリポジトリに commit しない。
-2. このフォルダにある base-two-2026-12-07.png・shirube_base.png・toi_base.png を確かめる。無ければ止めて、ユーザーに置き場所を聞く。
+2. 元の画像（3782×2400 [px] の PNG。2026-12-07 にユーザーが Moda から書き出した「png-r2-f0-w1-all.png」など）を、ダウンロード フォルダなどから探して base-two-2026-12-07.png としてこのフォルダに写す。大きさが 3782×2400 [px] で、左に水色の髪の子、右にピンクの髪で眼鏡の子が並んでいる画像が正しい。見つからなければ止めて、ユーザーに置き場所を聞く。
+   続けて `python character-design/scripts/make_expression_bases.py base-two-2026-12-07.png .` で shirube_base.png・toi_base.png を作る（完成版のほくろ・シャツの丈を入れた土台）。
 3. Python の numpy・opencv-python・Pillow・scipy が無ければ pip で入れる。
 4. Moda の MCP（https://docs.moda.app/agents/mcp-connector の手順）が、ユーザーの新しいアカウントで接続されているか確かめる。moda_bootstrap の後、canvas_edit_image を quote=true で呼んで credits_remaining を表示する。未接続なら、接続の手順をユーザーに示して待つ（ログインはユーザーが行う）。
 
