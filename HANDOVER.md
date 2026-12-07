@@ -44,3 +44,4 @@
   - compose_expression.py：位置合わせの手本（match_box）を目から「頭の上と前髪」に変更（目が大きく変わる表情で位置がずれたため。一致度 0.88〜0.93 で安定）。--keep（完成版のまま残す範囲。しるべのほくろ）を追加
   - 弱い点：眉・汗・赤みは範囲を足して重ねるため、その周りの前髪や肌が少し AI の描き方になる。といの照れに小さな汗が入った
   - 次：ユーザーの確認。kit/chara.py 用の書き出し（_c・_h・_b1・_b2）と口・目の差分は未着手
+- 2026-12-08 8:20 動画のキット（trendnote kit/chara.py）用に書き出し：ユーザーの PC の expressions/kit_chara/ に shirube_*.png 7 枚・toi_*.png 8 枚（1024×1024 [px]、透過、全身・下寄せ、外周線つき）と sheet.png（CHARA_CAST=shirube で chara.py preview を通した表示）、kit_chara.zip。しるべの happy は PC に無く未収録（キットは normal で代わりに描く）。talk・point と差分 _c・_h・_b1・_b2 は未作成（口が開いている表情は しるべ・とい の驚き・怒りだけ）
