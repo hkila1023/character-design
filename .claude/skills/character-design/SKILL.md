@@ -167,3 +167,10 @@ SHOT VARIABLE:
 - 範囲の例：refs/layers-toi-2026-12-07.json。キャラ・絵ごとに作る
 - 出力：layers.psd（レイヤー名は日本語）、パーツごとの PNG、preview.png
 - 注意：元が1枚絵のため隠れている部分は描かれていない。前髪に隠れた眉のように分けられないパーツは層を作らない
+
+## 表情差分の作り方（2026-12-07 に1枚で確認）
+1. 元の絵が入った Moda のキャンバスを canvas_create(template_canvas_id=…) で複製（アップロードは作業環境から 403 のため使わない）
+2. canvas_edit_image（edit、nano-banana-pro、2K、約 42 [クレジット]）を refs/prompt-expressions-2026-12-07.md の型で1表情だけ
+3. 書き出しの URL も作業環境から開けないため、canvas_edit で画像の塗りを拡大（update(id, {fillPatternScale:{x:s,y:s}, fillPatternOffset:{x:-x0*s,y:-y0*s}})、x0・y0 は元画像の px）し、canvas_screenshot（1000 [px] 幅で /tmp/claude-tool-results に保存される）で顔の高解像度を得る
+4. 完成版の絵（2頭身にする前の切り出し）に cv2.matchTemplate で倍率・位置を合わせ、変わった所（口など）だけ元の線を inpaint で消してから重ねる。AI は目や顔の輪郭も少し描き変えるため、全体は重ねない
+5. squash_body → flat_bg_to_alpha → sticker_outline（しるべは --line 7）

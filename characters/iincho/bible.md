@@ -94,3 +94,4 @@ Original chibi SD anime girl, about 2.5 heads tall, Japanese bishoujo game SD sp
 - 2026-12-07 19:20 パーツをレイヤーに分けた（scripts/split_layers.py、refs/layers-shirube-2026-12-07.json）：靴・髪留め・スカーフ・スカート・靴下・髪・肌・ブラウス・目・口・線画。眉は前髪に隠れているため層なし。出力 /mnt/project-files/character-design/layers-shirube-2026-12-07/ と .zip
 - 2026-12-07 20:10 ユーザー：ほくろを小さく → 半径 5→3.5 [px]（書き出し 3782×2400 上。案A を採用として出力、案B 2.5 [px] も用意）。レイヤーも案A で作り直し
 - 2026-12-07 20:16 ユーザー決定：ほくろは案B（半径 2.5 [px]、書き出し 3782×2400 上）。外周線をといに合わせる → sticker_outline --line 7（とい・しるべとも外周の暗い線の中央値 19 [px]、/tmp の edge 測定）。出力 shirube-2head-(transparent|nooutline)-final-2026-12-07.png、レイヤーも作り直し
+- 2026-12-07 23:45 表情「笑顔」を1枚（Moda nano-banana-pro、約 42 [クレジット]、残り 21）。キャンバス https://moda.app/canvas/dd9ff0b3-9a87-4a05-b99a-984a48f958df 。AI は口を開けた笑顔にしたが、目は細めなかった → 口だけを完成版に重ねた。出力 /mnt/project-files/character-design/expressions/shirube-happy-*.png
