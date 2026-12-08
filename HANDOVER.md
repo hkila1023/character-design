@@ -46,3 +46,4 @@
   - 次：ユーザーの確認。kit/chara.py 用の書き出し（_c・_h・_b1・_b2）と口・目の差分は未着手
 - 2026-12-08 8:20 動画のキット（trendnote kit/chara.py）用に書き出し：ユーザーの PC の expressions/kit_chara/ に shirube_*.png 7 枚・toi_*.png 8 枚（1024×1024 [px]、透過、全身・下寄せ、外周線つき）と sheet.png（CHARA_CAST=shirube で chara.py preview を通した表示）、kit_chara.zip。しるべの happy は PC に無く未収録（キットは normal で代わりに描く）。talk・point と差分 _c・_h・_b1・_b2 は未作成（口が開いている表情は しるべ・とい の驚き・怒りだけ）
 - 2026-12-08 11:45 胸から上の版も書き出し：PC の expressions/kit_chara_bust/（15 枚・1024×1024 [px]、しるべは y=1170・といは y=1200 [px]（外周線つき画像の座標）で切る、sheet.png、kit_chara_bust.zip）。全身の版 kit_chara/ も残す
+- 2026-12-08 口パク・まばたき（案A）と話し中・指差し：Moda で部品を 3 回生成（閉じ目＋半開きの口／半目＋開いた口／指差し。126 [クレジット]、残り 1286）。compose_expression.py で各表情につけ替え、PC の expressions/kit_chara（全身）・kit_chara_bust（胸から上）に各 79 枚（talk・point と _c・_h・_b1・_b2・_c_b1・_c_b2）。口が動くのは talk・point・驚き・怒り（キットは無言のとき基本の絵を出すため、口を閉じた表情に開いた絵を入れると無言でも口が開く。この表情はまばたきだけ）。しるべの happy は未収録のまま
