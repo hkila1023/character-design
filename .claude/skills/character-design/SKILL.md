@@ -174,3 +174,4 @@ SHOT VARIABLE:
 3. 書き出しの URL も作業環境から開けないため、canvas_edit で画像の塗りを拡大（update(id, {fillPatternScale:{x:s,y:s}, fillPatternOffset:{x:-x0*s,y:-y0*s}})、x0・y0 は元画像の px）し、canvas_screenshot（1000 [px] 幅で /tmp/claude-tool-results に保存される）で顔の高解像度を得る
 4. 完成版の絵（2頭身にする前の切り出し）に cv2.matchTemplate で倍率・位置を合わせ、変わった所（口など）だけ元の線を inpaint で消してから重ねる。AI は目や顔の輪郭も少し描き変えるため、全体は重ねない
 5. squash_body → flat_bg_to_alpha → sticker_outline（しるべは --line 7）
+6. 顎の線は必ず完成版のまま残す。口の範囲・--extra を顎の線（しるべ y≈858〜890、とい y≈858〜890 [px]）にかけると、AI の少しずれた顎の線が混ざって歪む。compose_expression.py は refs/expr-*.json の jaw の範囲を自動で完成版に戻す（2026-12-09 追加）。書き出し済みの kit 用の絵は scripts/fix_jaw.py（kit_chara、胸から上は --bust）で直せる

@@ -27,6 +27,7 @@ ap.add_argument('--keep', nargs='*', default=[], help='BASE のまま残す範�
 ap.add_argument('--mouth-dy', type=int, default=0, help='AI の口を上下にずらす [px]（口の位置が高すぎる・低すぎるとき）')
 ap.add_argument('--chin', type=int, default=None)
 ap.add_argument('--line', type=float, default=None)
+ap.add_argument('--no-jaw', action='store_true', help='顎の線を BASE に戻す処理をしない')
 a = ap.parse_args()
 R = json.load(open(a.regions))
 
@@ -95,6 +96,25 @@ if 'mouth' in a.parts.split(','):
         out = Image.composite(sh, out, mm)
     else:
         out = Image.composite(lay, out, mouth_mask)
+if 'jaw' in R and not a.no_jaw:
+    # 顎の線は BASE のまま残す（口の範囲や --extra が顎にかかると、AI の少しずれた顎の線が混ざって歪むため。2026-12-09）
+    jx0, jx1, jy0, jy1 = R['jaw']
+    g = cv2.cvtColor(base, cv2.COLOR_BGR2GRAY).astype(int)
+    xs = np.arange(jx0, jx1); t = np.full(len(xs), np.nan)
+    for i, x in enumerate(xs):
+        dk = np.nonzero(g[jy0:jy1, x] < 120)[0]
+        if len(dk): t[i] = jy0 + dk[0]
+    ok = ~np.isnan(t)
+    for _ in range(3):  # 2 次曲線に合わせ、口などで外れた列を除く
+        c = np.polyfit(xs[ok], t[ok], 2); ok &= np.abs(np.polyval(c, xs) - np.nan_to_num(t)) <= 6
+    t = np.where(ok, t, np.polyval(c, xs)).astype(int)
+    jm = np.zeros((H, W), np.float32)
+    for x, ty in zip(xs, t):
+        jm[ty - 8:ty + 14, x] = 1
+    r = 16; ramp = np.ones(W, np.float32); ramp[jx0:jx0 + r] = np.linspace(0, 1, r); ramp[jx1 - r:jx1] = np.linspace(1, 0, r)
+    jm = cv2.GaussianBlur(jm * ramp[None, :], (1, 7), 0)[..., None]
+    o = np.asarray(out).astype(np.float32); b = cv2.cvtColor(base, cv2.COLOR_BGR2RGB).astype(np.float32)
+    out = Image.fromarray(np.clip(o * (1 - jm) + b * jm + 0.5, 0, 255).astype(np.uint8))
 full = a.out + '_full.png'; out.save(full)
 
 chin = a.chin or R['chin']; line = a.line or R.get('line', 6)
